@@ -1,92 +1,304 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="{{ appearance.theme }}" data-background="{{ appearance.background }}"{% if appearance.accent %} data-custom-accent="true"{% endif %}
+  data-cosmo-form="{{ cosmo_form }}" data-cosmo-hat="{{ equipped.hat }}" data-cosmo-antenna="{{ equipped.antenna }}" data-cosmo-chest="{{ equipped.chest }}"
+  data-room-window="{{ equipped.window }}" data-room-shelf="{{ equipped.shelf }}" data-room-wall="{{ equipped.wall }}" data-room-floor="{{ equipped.floor }}" data-room-rug="{{ equipped.rug }}"
+  style="{% if appearance.accent %}--user-accent:{{ appearance.accent }};--user-accent-ink:{{ appearance.accent_ink }};{% endif %}{% if appearance.background == 'custom' %}--custom-background:url('/api/appearance/image?v={{ appearance.image_version|int }}');{% endif %}
+  {% for slot in ['paint','visor'] %}{% if cosmetic_colors.get(slot) %}--cosmo-{{ slot }}:{{ cosmetic_colors[slot] }};{% endif %}{% endfor %}{% if cosmetic_colors.get('hat') %}--cosmo-hat-color:{{ cosmetic_colors.hat }};{% endif %}
+  {% for slot in ['wall','floor','rug'] %}{% if cosmetic_colors.get(slot) %}--room-{{ slot }}:{{ cosmetic_colors[slot] }};{% endif %}{% endfor %}">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      const root = document.documentElement;
+    const pages = ['home','chat','calendar','study','duel','sources','profile','room','career','appearance','organizer','missions'];
+      const page = location.hash.slice(1);
+      if (pages.includes(page)) root.dataset.initialPage = page;
+      try {
+        // Carry forward preferences saved before the companion was renamed.
+        const keys = Array.from({length:localStorage.length}, (_,i) => localStorage.key(i));
+        for (const key of keys) {
+          if (!key || !key.includes('nova')) continue;
+          const current = key.replaceAll('nova','cosmo');
+          if (localStorage.getItem(current) === null) localStorage.setItem(current,localStorage.getItem(key));
+        }
+        if (localStorage.getItem('cosmo-night') === 'on') root.classList.add('night-mode');
+        const motion = localStorage.getItem('cosmo-motion');
+        if (motion === 'paused' || (!motion && matchMedia('(prefers-reduced-motion: reduce)').matches)) root.classList.add('animations-paused');
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    html[data-initial-page] .page{display:none!important}
+    {% for page in ['home','chat','calendar','study','duel','sources','profile','room','career','appearance','organizer','missions'] %}
+    html[data-initial-page="{{ page }}"] #{{ page }}{display:block!important}
+    {% endfor %}
+  </style>
   <title>StudyBuddy · Student workspace</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='cosmo-grip-2') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='visuals.css') }}">
 </head>
 <body>
 {% from 'icons.html' import icon %}{% include 'icons.html' %}
 <aside class="sidebar">
   <div class="brand"><span class="brand-icon">{{ icon('mark') }}</span><span>StudyBuddy<small>Student workspace</small></span></div>
+  <button id="mobile-menu" class="mobile-menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <div class="nav-label">Workspace</div>
   <nav id="nav">
     <button class="nav active" data-page="home">{{ icon('home') }} Overview <span>01</span></button>
     <button class="nav" data-page="chat">{{ icon('chat') }} Campus chat <span>02</span></button>
     <button class="nav" data-page="calendar">{{ icon('calendar') }} Calendar <span>03</span></button>
-    <button class="nav" data-page="study">{{ icon('book') }} Study studio <span>04</span></button>
-    <button class="nav" data-page="duel">{{ icon('duel') }} Buddy duel <span>05</span></button>
-    <button class="nav" data-page="sources">{{ icon('source') }} Campus sources <span>06</span></button>
-    <button class="nav" data-page="room">{{ icon('home') }} Nova's room <span>07</span></button>
+    <button class="nav" data-page="organizer">{{ icon('todo') }} To Do &amp; notes <span>04</span></button>
+    <button class="nav" data-page="study">{{ icon('book') }} Study studio <span>05</span></button>
+    <button class="nav" data-page="missions">{{ icon('spark') }} Cosmo training <span>06</span></button>
+    <button class="nav" data-page="room">{{ icon('home') }} Cosmo's room <span>07</span></button>
     <button class="nav" data-page="career">{{ icon('career') }} Career studio <span>08</span></button>
+    <button class="nav" data-page="appearance">{{ icon('palette') }} Appearance <span>09</span></button>
   </nav>
   <button class="profile-button" data-page="profile"><span class="profile-icon">{{ icon('user') }}</span><span><b>Student profile</b><small id="profile-mini">Loading…</small></span><span>›</span></button>
 </aside>
 <main>
-  <header class="topbar"><div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><div id="page-title">Overview</div></div><div class="buddy-controls"><div class="status"><i></i> Nova online</div><button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false">Pause animations</button></div></header>
+  <header class="topbar"><div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><div id="page-title">Overview</div></div><div class="buddy-controls">
+    <button id="ai-indicator" class="status ai-indicator" type="button" data-state="checking" title="Check AI connection"><i aria-hidden="true"></i><span role="status">Checking AI...</span></button>
+    <label class="language-picker">{{ icon('globe') }}<span>Language</span><select id="language-select" data-i18n-skip aria-label="Language"><option value="en">English</option><option value="pl">Polski</option></select></label>
+    <details class="quick-settings"><summary>Settings</summary><div>
+      <button id="quick-sound-toggle" class="motion-toggle sound-control" type="button" aria-pressed="true">{{ icon('sound') }}<span>Sound on</span></button>
+      <button id="motion-toggle" class="motion-toggle sound-control" type="button" aria-pressed="false">{{ icon('pause') }}<span>Pause animations</span></button>
+    </div></details>
+  </div></header>
+  <div id="connection-warning" class="connection-warning hidden" role="alert">
+    <span>Could not load your workspace. Check the connection and try again.</span><button id="retry-workspace" type="button" class="link">Retry</button>
+  </div>
+  <p id="translation-notice" class="muted" role="status" hidden>Nie udało się przetłumaczyć części treści. Sprawdź połączenie AI i odśwież stronę.</p>
   <section id="home" class="page">
-    <div class="hero">
-      <div class="hero-copy"><div class="hero-label">Study companion</div><h1>Hey, I'm <em>Nova!</em></h1><p id="greeting">Your friendly campus buddy is ready to help.</p>
-        <div class="hero-actions"><button class="primary" data-page="chat">Talk to Nova <span>→</span></button><button class="link" id="ask-study">Study tip</button></div>
+    <section class="start-hub panel"><div class="hero-label">Start here</div><h2>What would you like to do today?</h2>
+      <div class="start-actions">
+        <button class="shortcut" id="start-exam"><span class="quick-icon" aria-hidden="true">{{ icon('calendar') }}</span><b>Study for an exam</b><small>Plan your preparation</small></button>
+        <button class="shortcut" id="start-home-review"><span class="quick-icon" aria-hidden="true">{{ icon('source') }}</span><b>Review flashcards</b><small>Practice what is due</small></button>
+        <button class="shortcut" data-study-open="generate"><span class="quick-icon" aria-hidden="true">{{ icon('book') }}</span><b>Make flashcards</b><small>Turn notes into practice</small></button>
+        <button class="shortcut" data-page="chat"><span class="quick-icon" aria-hidden="true">{{ icon('chat') }}</span><b>Find campus information</b><small>Ask about university procedures</small></button>
+        <button class="shortcut" data-page="missions"><span class="quick-icon" aria-hidden="true">{{ icon('spark') }}</span><b>Cosmo training</b><small>Practice with Cosmo</small></button>
       </div>
-      <figure class="hero-art"><div class="room-scene" id="home-scene">{% include 'room.html' %}{% include 'nova.html' %}</div><figcaption><span id="nova-form">Mini Nova / 01</span><span>Tap to interact</span></figcaption></figure>
+      <div id="home-recommendation" class="recommendation"></div><div id="home-weekly" class="weekly-mini"></div>
+    </section>
+    <div class="hero">
+      <div class="hero-copy"><div class="hero-label">Study companion</div><h1>Hey, I'm <em>Cosmo!</em></h1><p id="greeting">Your friendly campus buddy is ready to help.</p>
+        <div class="hero-actions"><button class="primary" data-page="chat">Talk to Cosmo <span>→</span></button><button class="link tip-button" id="ask-study" data-sfx="silent">{{ icon('spark') }}<span>Study tip</span></button></div>
+      </div>
+      <figure class="hero-art"><div class="screen-top" aria-hidden="true"><span><i></i> Cosmo · Live view</span><span class="signal-bars"><b></b><b></b><b></b><b></b></span></div><div class="room-scene" id="home-scene">{% include 'room.html' %}{% include 'cosmo.html' %}</div><figcaption><span id="cosmo-form">Mini Cosmo / 01</span><span>Tap to interact</span></figcaption></figure>
     </div>
+    {% include 'hunger.html' %}
+    <details class="panel daily-panel" id="daily-panel">
+      <summary class="panel-head"><h2>Cosmo’s daily plan</h2><small id="daily-progress"></small></summary>
+      <p class="muted">A few small steps for today.</p>
+      <div id="daily-tasks" aria-live="polite"></div>
+      <div id="daily-exam-tasks"></div>
+      <div id="daily-todos"></div>
+    </details>
     <div class="section-head"><h2>At a glance</h2><span class="section-rule" aria-hidden="true"></span></div>
-    <div class="pet-progress"><div><b id="pet-level">Level 1</b><small id="pet-mood">Nova · Content</small></div><div class="xp-track"><i id="xp-fill"></i></div><small id="xp-label"></small><button class="link" data-page="room"><span id="home-points">0 SP</span> · Customize →</button></div>
-    <div id="study-prompt" class="study-prompt hidden"><span>Nova suggests a study break.</span><button class="link" data-page="study">Let's study →</button><button class="link" id="dismiss-prompt" aria-label="Dismiss suggestion">×</button></div>
+    <div class="pet-progress"><div><b id="pet-level">Level 1</b><small id="pet-mood">Cosmo · Content</small></div><div class="xp-track"><i id="xp-fill"></i></div><small id="xp-label"></small><small id="home-mastery"></small><button class="link" data-page="room"><span id="home-points">0 SP</span> · Customize →</button></div>
     <div class="stats">
       <button class="stat" data-page="calendar"><span class="stat-icon peach">{{ icon('calendar') }}</span><span><small>Upcoming deadlines</small><strong id="event-count">–</strong></span></button>
       <button class="stat" data-page="sources"><span class="stat-icon blue">{{ icon('source') }}</span><span><small>Campus sources</small><strong id="source-count">–</strong></span></button>
       <button class="stat" data-page="study"><span class="stat-icon lilac">{{ icon('book') }}</span><span><small>Study activities</small><strong id="study-count">–</strong></span></button>
     </div>
-    <div class="dashboard-grid">
+    <div class="dashboard-grid home-upcoming">
       <div class="panel"><div class="panel-head"><h2><span class="section-number">01</span> Coming up</h2><button class="link" data-page="calendar">Calendar →</button></div><div id="home-events"></div></div>
-      <div class="panel"><div class="panel-head"><h2><span class="section-number">02</span> Study shortcuts</h2></div>
-        <button class="shortcut" data-page="study"><span class="stat-icon lilac">{{ icon('book') }}</span><span><b>Make flashcards</b><small>Turn notes into practice</small></span><em>→</em></button>
-        <button class="shortcut" data-page="duel"><span class="stat-icon peach">{{ icon('duel') }}</span><span><b>Challenge Nova</b><small>Try a timed duel</small></span><em>→</em></button>
-      </div>
     </div>
-    <div class="panel activity-panel"><div class="panel-head"><h2><span class="section-number">03</span> Recent activity</h2></div><div id="recent-activity"></div></div>
   </section>
-  <section id="chat" class="page hidden"><div class="panel"><div class="buddy-heading"><div class="buddy-avatar" id="chat-avatar">{{ icon('chat') }}</div><div><h1>Campus chat</h1><p class="muted" id="buddy-status">Nova · Ready to help</p></div></div><p class="muted">Ask about campus procedures. Nova searches your added sources.</p>
+  <section id="chat" class="page hidden"><div class="panel"><div class="buddy-heading"><div class="buddy-avatar" id="chat-avatar">{{ icon('chat') }}</div><div><h1>Campus chat</h1><p class="muted" id="buddy-status">Cosmo · Ready to help</p></div></div><p class="muted">Ask about campus procedures. Cosmo searches your added sources.</p>
+    {% include 'study_context.html' %}
+    <div class="chat-workspace"><div class="chat-main">
+    <div class="chat-suggestions"><small>Try asking</small>
+      <button class="link" data-question="What documents do I need for a social scholarship?">What documents do I need for a social scholarship?</button>
+      <button class="link" data-question="How do I enrol in courses?">How do I enrol in courses?</button>
+      <button class="link" data-question="Where can I find the exam schedule?">Where can I find the exam schedule?</button></div>
     <div id="messages" class="messages"><div class="bubble buddy">Hi! Ask me about scholarships, enrolment or exams.</div></div>
-    <form id="chat-form" class="inline"><input name="question" placeholder="What documents do I need for a social scholarship?" required><button class="primary">Send →</button></form>
+    <form id="chat-form" class="inline"><input name="question" aria-label="Your question" placeholder="What documents do I need for a social scholarship?" required><button class="primary">Send →</button></form>
+    </div><aside class="chat-context"><h2>Campus sources</h2><p class="muted">Cosmo answers using your added sources.</p><div id="chat-source-summary"></div>
+      <p id="chat-web-notice" class="web-notice hidden">Without campus sources, Cosmo can search the web using your university, programme and question. AI may be wrong. Check official pages or add your own sources.</p>
+      <button class="primary" id="manage-sources" type="button" aria-controls="campus-source-editor">Add or manage sources</button></aside></div>
+    <details id="campus-source-editor" class="campus-source-editor">
+      <summary>Campus source settings</summary>
+      <p class="muted">Add public university pages to make them searchable by Cosmo. Dates in YYYY-MM-DD format are also added to the calendar.</p>
+      <form id="source-form" class="inline"><label>University page URL<input name="url" type="url" placeholder="https://university.edu/..." required></label><button class="primary">Add source</button></form>
+      <div id="source-list"></div>
+    </details>
   </div></section>
-  <section id="calendar" class="page hidden"><div class="panel"><div class="buddy-heading"><div class="buddy-avatar" id="calendar-avatar">{{ icon('calendar') }}</div><div><h1>Calendar</h1><p class="muted" id="calendar-status">Nova · Deadline reminders</p></div></div><div id="calendar-grid"></div><div id="event-list"></div>
-    <h2>Add a deadline</h2><form id="event-form" class="inline"><input name="title" placeholder="Deadline title" required><input name="day" type="date" required><button class="primary">Add</button></form></div></section>
-  <section id="study" class="page hidden"><div class="panel"><h1>Study studio</h1><p class="muted">Upload a text-based PDF or paste notes. Without notes, enter a topic or use your major.</p>
+  <section id="calendar" class="page hidden"><div class="panel"><div class="buddy-heading"><div class="buddy-avatar" id="calendar-avatar">{{ icon('calendar') }}</div><div><h1>Calendar</h1><p class="muted" id="calendar-status">Cosmo · Deadline reminders</p></div></div>
+    {% include 'study_context.html' %}
+    <div id="calendar-grid"></div>
+    <button id="calendar-quest-check" class="link" type="button">Mark calendar checked</button>
+    <p class="calendar-hint">Select a day to see its events and add one. Select it again to show all events.</p>
+    <details id="event-editor" class="event-editor">
+      <summary id="event-form-title">Add a deadline</summary><form id="event-form" class="inline">
+        <label>Deadline title<input name="title" placeholder="Deadline title" maxlength="140" required></label>
+        <label>Due date<input name="day" type="date" required></label>
+        <label>Deadline type<select name="type"><option value="other">Other</option><option value="exam">Exam</option><option value="quiz">Quiz</option><option value="scholarship">Scholarship</option><option value="task">Task</option><option value="admin">Administration</option></select></label>
+        <button class="primary" type="submit">Add</button><button class="link hidden" id="cancel-event" type="button">Cancel edit</button>
+      </form>
+    </details>
+    <div id="event-list" aria-live="polite"></div>
+    <div class="calendar-exchange"><a class="link" href="/api/calendar/export.ics">Export calendar (.ics)</a>
+      <form id="calendar-import" class="inline"><label>Import calendar (.ics)<input type="file" name="calendar" accept=".ics,text/calendar" required></label><button class="link">Import</button></form>
+      <small>Imports date-based events. Recurring events are skipped.</small>
+    </div>
+    <div class="calendar-notifications"><button id="notify-toggle" class="duel-option" type="button" aria-pressed="false">Enable browser reminders</button><small id="notify-status">Reminders work while StudyBuddy is open.</small></div>
+  </div></section>
+  {% include 'organizer.html' %}
+  {% include 'missions.html' %}
+  <section id="missionpick" class="page hidden"><div class="panel">
+    <div class="hero-label">Cosmo training</div><h1>Choose a mission topic</h1>
+    <p class="muted">Pick a topic or use all available cards.</p>
+    <div id="mission-pick-list" class="idea-grid"></div>
+    <p id="mission-pick-loading" class="muted" role="status" hidden>Preparing your mission...</p>
+    <button id="cancel-mission-pick" class="link" type="button">Back to missions</button>
+  </div></section>
+  <section id="missionplay" class="page hidden"><div class="panel mission-play-panel">
+    <div class="hero-label">Cosmo training</div><h1>Mission session</h1>
+    <div id="mission-session" class="mission-session" aria-live="polite"></div>
+    <button id="leave-mission" class="link" type="button">Back to missions</button>
+  </div></section>
+  <section id="study" class="page hidden"><div class="panel"><h1>Study studio</h1>
+    <p class="muted">Choose how you want to study today.</p>
+    <div class="study-switcher" role="tablist" aria-label="Study studio sections">
+      <button id="study-tab-paths" role="tab" aria-controls="study-pane-paths" aria-selected="true" data-study-tab="paths" type="button">{{ icon('spark') }}<span>Learning paths</span></button>
+      <button id="study-tab-reviews" role="tab" aria-controls="study-pane-reviews" aria-selected="false" tabindex="-1" data-study-tab="reviews" type="button">{{ icon('calendar') }}<span>Reviews</span></button>
+      <button id="study-tab-generate" role="tab" aria-controls="study-pane-generate" aria-selected="false" tabindex="-1" data-study-tab="generate" type="button">{{ icon('book') }}<span>Generate flashcards</span></button>
+      <button id="study-tab-library" role="tab" aria-controls="study-pane-library" aria-selected="false" tabindex="-1" data-study-tab="library" type="button">{{ icon('duel') }}<span>Saved decks</span></button>
+    </div>
+    <div id="study-pane-paths" role="tabpanel" aria-labelledby="study-tab-paths">
+    <section class="study-ideas" id="study-ideas">
+      <div class="course-heading"><div><div class="hero-label">For you</div><h2>Suggested topics</h2></div>
+        <button id="refresh-ideas" class="link" type="button">Suggest new topics</button></div>
+      <p class="muted">Explore specific topics inspired by your interests and degree.</p>
+      <p id="ideas-status" class="muted" role="status"></p>
+      <details class="idea-section"><summary>Topics from your interests</summary><div id="idea-list" class="idea-grid"></div></details>
+      <details class="idea-section"><summary>Topics from your degree</summary><div id="major-ideas" class="idea-grid"></div></details>
+      <details class="idea-section"><summary>Saved for later</summary><div id="saved-ideas" class="idea-grid"></div></details>
+      <button id="ideas-profile" class="link" type="button">Edit profile interests</button>
+    </section>
+    {% include 'course_studio.html' %}
+    </div>
+    <div id="study-pane-reviews" role="tabpanel" aria-labelledby="study-tab-reviews" hidden>
+    <div class="review-panel"><div class="panel-head"><h2>Spaced repetition</h2><small id="review-due-count"></small></div>
+      <p class="muted">Reveal each answer and rate how well you remembered it. Cosmo schedules the next review.</p>
+      <label>Review topic<select id="review-topic"><option value="">All due topics</option></select></label>
+      <button id="start-review" class="primary" type="button">Start review</button>
+      <div id="review-session" aria-live="polite"></div>
+    </div>
+    </div>
+    <div id="study-pane-generate" role="tabpanel" aria-labelledby="study-tab-generate" hidden>
+    <h2>Generate flashcards</h2>
+    <p class="muted">Upload a PDF or photo, or paste notes. Without notes, enter a topic or use your major.</p>
+    <p class="muted">When you provide only a topic, AI generates the flashcards if a provider is configured.</p>
     <form id="deck-form" class="stack"><label>Lecture notes<textarea name="text" placeholder="Paste lecture text here…"></textarea></label>
-      <label>PDF material<input type="file" name="file" accept=".pdf,application/pdf"></label>
+      <label>PDF material<input type="file" name="file" multiple accept=".pdf,application/pdf"></label>
+      <label>Photo of notes<input type="file" name="photo" multiple accept="image/png,image/jpeg,image/webp"></label>
+      <small>Choose up to 20 files in total.</small>
+      <label class="check-label"><input type="checkbox" name="ocr" checked> Use OCR for scanned PDF pages</label>
       <label>Topic (optional)<input name="topic" placeholder="e.g. Sorting algorithms"></label>
-      <label>Difficulty<select name="difficulty"><option>Basic</option><option>Intermediate</option><option>Advanced</option></select></label>
-    <button class="primary">Generate flashcards →</button></form><div id="cards"></div><h2 class="saved-heading">Saved decks</h2><div id="saved-decks"></div>
+      <label>Difficulty<select name="difficulty"><option value="Basic">Basic</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label>
+    <button class="primary">Generate flashcards →</button></form><div id="deck-editor" hidden></div>
+    </div>
+    <div id="study-pane-library" role="tabpanel" aria-labelledby="study-tab-library" hidden>
+    <h2 class="saved-heading">Saved decks</h2>
+    <label>Filter saved decks<input id="deck-filter" type="search" placeholder="Search deck topics"></label>
+    <form id="deck-import" class="inline"><label>Import shared deck<input name="deck" type="file" accept=".json,application/json" required></label><button class="link">Import deck</button></form>
+    <div id="saved-decks"></div>
+    <div id="cards"></div>
+    </div>
   </div></section>
-  <section id="duel" class="page hidden"><div class="panel"><h1>Buddy duel</h1><p class="muted">Practice with a flashcard deck. You have 30 seconds per question.</p>
-    <div id="duel-setup"><label>Choose a deck<select id="deck-select"></select></label><button class="primary" id="start-duel">Start duel</button><button class="link" data-page="study">Create a deck →</button></div>
+  <section id="duel" class="page hidden"><div class="panel training-panel">
+    {% with training_tab='duel' %}{% include 'training_header.html' %}{% endwith %}
+    <div class="training-section-head"><div><div class="hero-label">Timed practice</div><h2>Timed duel</h2><p class="muted">Practice with a flashcard deck. You have 30 seconds per question.</p></div></div>
+    <div id="duel-setup" class="duel-setup"><h3>Choose a deck</h3><div id="duel-deck-cards" class="idea-grid"></div><select id="deck-select" hidden aria-label="Choose a deck"></select><p id="duel-deck-hint" class="muted"></p><button class="primary" id="start-duel">Start duel</button><button class="link" data-study-open="generate">Create a deck →</button></div>
     <div id="duel-play"></div>
   </div></section>
-  <section id="sources" class="page hidden"><div class="panel"><h1>Campus sources</h1><p class="muted">Add public university pages to make them searchable by Nova. Dates in YYYY-MM-DD format are also added to the calendar.</p>
-    <form id="source-form" class="inline"><input name="url" type="url" placeholder="https://university.edu/..." required><button class="primary">Add source</button></form><div id="source-list"></div></div></section>
-  <section id="profile" class="page hidden"><div class="panel"><h1>Student profile</h1><form id="profile-form" class="stack">
-    <label>University<input name="university" required></label><label>Major<input name="major" required></label><label>Year of study<input name="year" type="number" min="1" max="10" required></label><label>Subjects<input name="subjects" placeholder="Algorithms, Databases"></label><button class="primary">Save profile</button>
-  </form></div></section>
-  <section id="room" class="page hidden"><div class="panel"><h1>Nova's room</h1><p class="muted">Customize Nova and her room freely while testing the studio.</p>
+  <section id="profile" class="page hidden">{% include 'student.html' %}<div class="panel"><h2>AI connection</h2>
+    <p class="muted">Choose a local Ollama model or your configured API provider.</p>
+    <form id="ai-provider-form" class="stack">
+      <label>AI provider<select id="ai-provider"><option value="api">Configured API</option><option value="ollama">Ollama (local)</option><option value="gemini">Google Gemini</option></select></label>
+      <label id="ollama-model-label" class="hidden">Ollama model<input id="ollama-model" value="qwen3:4b" required maxlength="120"></label>
+      <p id="ollama-help" class="muted hidden">Install <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a> and download the model with <code>ollama pull qwen3:4b</code>.</p>
+      <p id="gemini-help" class="muted hidden">Get a key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, then run <code>python configure_gemini.py</code> and restart StudyBuddy.</p>
+      <button class="primary" type="submit">Save AI provider</button>
+    </form>
+    <p id="ai-status" role="status" class="muted">Checking AI configuration...</p>
+    <button id="ai-test" class="primary" type="button" disabled>Test connection</button>
+    <p id="ai-result" role="status" class="muted"></p>
+  </div></section>
+  <section id="room" class="page hidden"><div class="panel"><h1>Cosmo's room</h1><p class="muted">Customize Cosmo and her room freely while testing the studio.</p>
     <div class="room-preview">{% include 'room.html' %}</div>
-    <div class="room-details"><b id="room-form"></b><p id="room-mood" class="muted"></p><div class="xp-track"><i id="room-xp"></i></div><small id="room-xp-label"></small></div>
+    <div class="room-details"><b id="room-form"></b><p id="room-mood" class="muted"></p><div class="xp-track"><i id="room-xp"></i></div><small id="room-xp-label"></small>{% include 'hunger.html' %}</div>
     <div class="shop-heading"><h2>Customization studio</h2><strong id="shop-balance">Free testing</strong></div>
-    <p class="muted">Every item is free during testing. Mix and match Nova's look and room decorations.</p>
-    <div class="studio-tabs"><button id="studio-robot" class="studio-tab" aria-pressed="true">Nova</button><button id="studio-room" class="studio-tab" aria-pressed="false">Room</button></div>
+    <p class="muted">Every item is free during testing. Mix and match Cosmo's look and room decorations.</p>
+    <div class="studio-tabs"><button id="studio-robot" class="studio-tab" aria-pressed="true">Cosmo</button><button id="studio-room" class="studio-tab" aria-pressed="false">Room</button></div>
     <div id="studio-categories" class="studio-categories"></div>
     <div id="cosmetic-shop"></div>
-    <h2 class="saved-heading">Nova's journal</h2><div id="pet-journal"></div>
-    <h2 class="saved-heading">Device settings</h2><div class="device-settings"><button id="night-toggle" class="duel-option" aria-pressed="false">Night mode</button><button id="sound-toggle" class="duel-option" aria-pressed="false">Retro sounds</button></div>
+    <button class="link" data-page="missions">Explore learning missions →</button>
+    <h2 class="saved-heading">Device settings</h2><div class="device-settings"><button id="night-toggle" class="duel-option" aria-pressed="false">Night mode</button><button id="sound-toggle" class="duel-option" aria-pressed="true" data-sfx="silent">Retro sounds</button></div>
+    <label class="volume-control">Sound volume<input id="sound-volume" type="range" min="0" max="100" step="5" value="45"></label>
   </div></section>
   {% include 'career.html' %}
+  {% include 'appearance.html' %}
+  <dialog id="exam-plan-dialog" class="exam-plan-dialog">
+    <div class="panel-head"><h2 id="exam-plan-title">Exam study plan</h2><button id="close-exam-plan" class="link" type="button">Close</button></div>
+    <form id="exam-plan-form" class="stack">
+      <div class="plan-coach"><strong>Cosmo's recommendation</strong><p id="plan-recommendation" role="status"></p>
+        <button id="ask-plan-cosmo" type="button" class="secondary">Ask Cosmo for a recommendation</button></div>
+      <label>Minutes available per day<input name="minutes" type="number" min="5" max="480" value="45" required></label>
+      <label>Topics to cover (optional)<textarea name="topics" placeholder="One topic per line"></textarea></label>
+      <fieldset id="plan-source-choice" class="plan-source-choice">
+        <legend>Choose a plan source</legend>
+        <label class="check-label"><input type="radio" name="source" value="ai" checked> AI knowledge</label>
+        <label class="check-label"><input type="radio" name="source" value="materials"> My lectures and notes</label>
+        <div id="plan-ai-options">
+          <label>Scope (optional)<textarea name="scope" maxlength="1000" rows="3" placeholder="Describe the concepts to focus on, or leave blank for the fundamentals."></textarea></label>
+        </div>
+        <div id="plan-material-options" class="hidden">
+          <p class="muted">Choose saved notes, paste lecture text or upload a PDF with selectable text.</p>
+          <div id="plan-note-list"></div>
+          <label>Lecture PDF (optional)<input name="material_pdf" type="file" multiple accept=".pdf,application/pdf"></label>
+          <small>Choose up to 20 files in total.</small>
+          <label>Paste study notes (optional)<textarea name="material_text" maxlength="60000" rows="4"></textarea></label>
+        </div>
+      </fieldset>
+      <label>What feels difficult?<textarea name="difficulty" placeholder="Topics or concepts to spend more time on"></textarea></label>
+      <button class="primary" type="submit">Generate study plan</button>
+    </form>
+    <div id="exam-plan-view" class="hidden"></div>
+    <p id="exam-plan-message" role="status" class="muted"></p>
+  </dialog>
   <div id="notice" role="status"></div>
-  <footer>StudyBuddy · Built for student life <span>Demo workspace</span></footer>
+  <footer>StudyBuddy · Built for student life <span>{% if has_examples %}Example records included{% else %}Demo workspace{% endif %}</span></footer>
 </main>
+<aside id="cosmo-speech" class="cosmo-speech" hidden aria-label="Cosmo's message">
+  <button id="dismiss-prompt" class="cosmo-speech-close" type="button" aria-label="Dismiss suggestion">×</button>
+  <div class="cosmo-speech-name">Cosmo</div>
+  <p id="cosmo-speech-text" role="status"></p>
+  <button id="cosmo-speech-action" class="link" type="button"></button>
+</aside>
+<script src="{{ url_for('static', filename='i18n.js') }}"></script>
+<script src="{{ url_for('static', filename='content-language.js') }}"></script>
+<script src="{{ url_for('static', filename='audio.js') }}"></script>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='study-studio.js') }}"></script>
+<script src="{{ url_for('static', filename='study-ideas.js') }}"></script>
+<script src="{{ url_for('static', filename='media.js') }}"></script>
+<script src="{{ url_for('static', filename='study-plan.js') }}"></script>
+<script src="{{ url_for('static', filename='missions.js') }}"></script>
+<script src="{{ url_for('static', filename='deck-editor.js') }}"></script>
+<script src="{{ url_for('static', filename='courses.js') }}"></script>
+<script src="{{ url_for('static', filename='workspace-insights.js') }}"></script>
+<script src="{{ url_for('static', filename='exam-plan.js') }}"></script>
+<script src="{{ url_for('static', filename='organizer.js') }}"></script>
+<script src="{{ url_for('static', filename='student.js') }}"></script>
+<script src="{{ url_for('static', filename='ai.js') }}"></script>
 <script src="{{ url_for('static', filename='career.js') }}"></script>
-<script src="{{ url_for('static', filename='nova.js') }}"></script>
+<script src="{{ url_for('static', filename='appearance.js') }}"></script>
+<script src="{{ url_for('static', filename='reminders.js') }}"></script>
+<script src="{{ url_for('static', filename='cosmo.js', v='cosmo-grip-2') }}"></script>
+<script src="{{ url_for('static', filename='cosmo-hunger.js') }}"></script>
 </body></html>

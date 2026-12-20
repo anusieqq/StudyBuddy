@@ -1,0 +1,11 @@
+[
+  {"question":"What documents do I need for a social scholarship?","source":"/demo/scholarships"},
+  {"question":"Jakie dokumenty na stypendium socjalne?","source":"/demo/scholarships"},
+  {"question":"How do I enrol in courses?","source":"/demo/enrolment"},
+  {"question":"Jak zapisać się na zajęcia?","source":"/demo/enrolment"},
+  {"question":"Where is the examination schedule?","source":"/demo/exams"},
+  {"question":"Kiedy będzie harmonogram egzaminów?","source":"/demo/exams"},
+  {"question":"How do I register for retakes?","source":"/demo/exams"},
+  {"question":"What is the university swimming pool opening time?","source":null},
+  {"question":"Where can I borrow a bicycle?","source":null}
+]

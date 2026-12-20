@@ -1,0 +1,27 @@
+<div class="panel student-panel">
+  <h1>Student profile</h1>
+  <div class="student-photo-row">
+    <div id="student-avatar" class="student-avatar" aria-label="Profile photo">S</div>
+    <form id="student-photo-form" class="student-photo-actions">
+      <label>Profile photo<input name="photo" type="file" multiple accept="image/png,image/jpeg,image/webp" required></label>
+      <small>Choose up to 20 files in total.</small>
+      <div><button class="primary" type="submit">Upload photo</button> <button id="remove-student-photo" class="link" type="button">Remove photo</button></div>
+    </form>
+  </div>
+  <div data-media-gallery="student" data-owner="1"></div>
+  <form id="student-form" class="stack">
+    <div class="student-fields">
+      <label>First name<input name="first_name" maxlength="80" autocomplete="given-name" required></label>
+      <label>Last name<input name="last_name" maxlength="80" autocomplete="family-name" required></label>
+    </div>
+    <label>Email (optional)<input name="email" type="email" maxlength="254" autocomplete="email"></label>
+    <label>About me (optional)<textarea name="bio" maxlength="500" rows="3"></textarea></label>
+    <label>Interests (optional)<textarea name="interests" maxlength="1000" rows="3" placeholder="Drawing, music, photography"></textarea></label>
+    <small>Separate interests with commas. Cosmo uses them to suggest related learning topics.</small>
+    <h2 class="saved-heading">Education</h2>
+    <p class="muted">Add your programmes and choose the active one for campus sources and imported deadlines.</p>
+    <div id="student-studies"></div>
+    <button id="add-study" class="duel-option" type="button">Add programme</button>
+    <button class="primary" type="submit">Save profile</button>
+  </form>
+</div>

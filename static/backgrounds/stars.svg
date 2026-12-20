@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><pattern id="stars" width="140" height="120" patternUnits="userSpaceOnUse">
+<path d="M22 18v12m-6-6h12M98 76v8m-4-4h8" stroke="#8195b4" stroke-width="2"/>
+<g fill="#879ab9"><circle cx="61" cy="48" r="2"/><circle cx="124" cy="24" r="2"/><circle cx="35" cy="97" r="2"/></g>
+</pattern></defs>
+<path fill="#d4ddea" d="M0 0h1600v1000H0z"/><path fill="url(#stars)" d="M0 0h1600v1000H0z"/>
+<g fill="none" stroke="#879ab9" stroke-width="2" opacity=".65">
+<path d="m22 210 86-47 57 75 84-36 47 69M108 163l-18-81m75 156 35 81"/>
+<path d="m1310 780 62-69 83 21 52-89 73 32m-125 57 21 104 91 32"/>
+</g>
+<g fill="#7188aa"><circle cx="22" cy="210" r="5"/><circle cx="108" cy="163" r="6"/><circle cx="165" cy="238" r="5"/><circle cx="249" cy="202" r="5"/><circle cx="296" cy="271" r="5"/><circle cx="1372" cy="711" r="6"/><circle cx="1455" cy="732" r="6"/><circle cx="1507" cy="643" r="5"/></g>
+<g transform="translate(1420 135)" fill="none" stroke="#8499b6" opacity=".65"><circle r="50" stroke-width="3"/><ellipse rx="83" ry="17" transform="rotate(-20)" stroke-width="3"/><circle r="39" stroke-width="1"/></g>
+</svg>

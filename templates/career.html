@@ -4,6 +4,8 @@
     <h1>Career studio</h1>
     <p class="muted">Keep your experience in one library and build a CV or portfolio from the entries you choose.</p>
     <h2 class="saved-heading">01 · Career profile</h2>
+    <p class="muted">Name, email and headline are filled from your student profile. You can customize them here.</p>
+    <img id="career-student-photo" class="career-student-photo hidden" alt="Profile photo">
     <form id="career-profile" class="stack">
       <label>Full name<input name="name" maxlength="160" placeholder="Your name" required></label>
       <label>Headline<input name="headline" maxlength="160" placeholder="Computer science student"></label>
@@ -11,8 +13,26 @@
         <label>Email<input name="email" type="email" maxlength="160" placeholder="you@example.com"></label>
         <label>Location<input name="location" maxlength="160" placeholder="City, country"></label>
       </div>
+      <button id="career-use-student" class="link" type="button">Use student profile details</button>
       <button class="primary">Save profile</button>
     </form>
+  </div>
+  <div class="panel career-panel">
+    <h2>Skills and interests</h2>
+    <p class="muted">Add your languages, skills and interests, then choose which to include in each document.</p>
+    <div class="studio-tabs" id="career-tag-tabs" role="group" aria-label="Skills and interests">
+      <button type="button" class="studio-tab" data-kind="language" aria-pressed="true">Languages</button>
+      <button type="button" class="studio-tab" data-kind="skill" aria-pressed="false">Skills</button>
+      <button type="button" class="studio-tab" data-kind="interest" aria-pressed="false">Interests</button>
+    </div>
+    <form id="career-tag-form" class="stack">
+      <label>Name<input name="label" maxlength="100" required></label>
+      <label id="career-tag-level">Level<select name="level"></select></label>
+      <small id="language-level-help">A1–A2 · Basic, B1–B2 · Independent, C1–C2 · Proficient</small>
+      <div id="career-tag-suggestions" class="career-actions"></div>
+      <div class="career-actions"><button class="primary" type="submit">Save item</button><button id="career-tag-cancel" class="link hidden" type="button">Cancel edit</button></div>
+    </form>
+    <div id="career-tag-list"></div>
   </div>
   <div class="panel career-panel">
     <h2>02 · Entry library</h2>
@@ -29,6 +49,8 @@
       </div>
       <label>Description<textarea name="description" maxlength="5000" placeholder="What did you do? What was the result?"></textarea></label>
       <label>Link (optional)<input name="url" type="url" maxlength="500" placeholder="https://..."></label>
+      <label>Portfolio image (optional)<input name="image" type="file" multiple accept="image/png,image/jpeg,image/webp"></label>
+      <small>Choose up to 20 files in total.</small>
       <div class="career-actions"><button class="primary" id="career-entry-save">Add entry</button><button type="button" class="link hidden" id="career-cancel">Cancel edit</button></div>
     </form>
     <div id="career-library" class="career-library"></div>
@@ -37,12 +59,23 @@
     <h2>03 · Document builder</h2>
     <p class="muted">Choose entries independently for each document. Your selections and text are saved when you generate.</p>
     <div class="studio-tabs"><button id="build-cv" class="studio-tab" aria-pressed="true">CV</button><button id="build-portfolio" class="studio-tab" aria-pressed="false">Portfolio</button></div>
+    <div class="career-fields">
+      <label>Document style<select id="document-style"><option value="classic">Classic</option><option value="modern">Modern</option><option value="academic">Academic</option><option value="technical">Technical</option></select></label>
+      <label>Document language<select id="document-language" data-i18n-skip><option value="en">English</option><option value="pl">Polski</option></select></label>
+    </div>
     <label class="career-intro">Introduction<textarea id="career-intro" maxlength="5000" placeholder="Write your own introduction here…"></textarea></label>
+    <label id="career-photo-choice" class="check-label hidden"><input id="career-include-photo" type="checkbox"> Include profile photo</label>
+    <h3 class="career-subhead">Education from student profile</h3>
+    <div id="career-education"></div>
+    <h3 class="career-subhead">Skills and interests</h3>
+    <div id="career-tag-selection"></div>
+    <button id="career-ai" class="duel-option" disabled>Draft introduction with AI</button>
+    <small id="career-ai-note">AI sends selected entry descriptions to your configured model. Review the draft before using it.</small>
     <h3 class="career-subhead">Include entries</h3>
     <div id="career-selection"></div>
     <button id="career-generate" class="primary">Generate CV</button>
     <div id="career-output" class="hidden">
-      <div class="career-actions"><button id="career-download" class="duel-option">Download HTML</button><button id="career-print" class="duel-option">Print / Save PDF</button></div>
+      <div class="career-actions"><button id="career-download" class="duel-option">Download HTML</button><button id="career-pdf" class="duel-option">Download PDF</button><button id="career-print" class="duel-option">Print / Save PDF</button></div>
       <iframe id="career-preview" title="Generated document preview"></iframe>
     </div>
   </div>

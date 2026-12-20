@@ -1,0 +1,40 @@
+<section id="appearance" class="page hidden">
+  <div class="panel appearance-panel">
+    <div class="eyebrow">Workspace settings</div>
+    <h1>Appearance</h1>
+    <p class="muted">Choose colors and a background for the entire workspace. Changes are saved automatically.</p>
+    <fieldset id="appearance-controls" class="appearance-controls">
+      <legend class="sr-only">Appearance settings</legend>
+      <h2>Color palette</h2>
+      <div id="palette-options" class="appearance-grid"></div>
+      <div class="accent-controls">
+        <label class="check-label"><input id="custom-accent" type="checkbox"> Use a custom accent</label>
+        <label>Accent color<input id="accent-color" type="color" value="#d88b60" disabled></label>
+      </div>
+      <h2>Background</h2>
+      <div id="background-options" class="appearance-grid"></div>
+      <form id="background-upload" class="stack">
+        <label>Upload your own background
+          <input type="file" name="image" multiple accept="image/png,image/jpeg,image/webp" required>
+        </label>
+        <small>Choose up to 20 files in total. PNG, JPEG or WebP. Each file up to 12 MB.</small>
+        <div class="appearance-actions">
+          <button class="primary" type="submit">Upload background</button>
+          <button class="link hidden" id="remove-background" type="button">Remove uploaded image</button>
+        </div>
+      </form>
+      <div data-media-gallery="background" data-owner="1"></div>
+      <button id="reset-appearance" class="link" type="button">Restore default appearance</button>
+    </fieldset>
+    <p id="appearance-status" class="muted" role="status"></p>
+    <div class="appearance-device">
+      <h2>Device settings</h2>
+      <div class="appearance-actions">
+        <button id="appearance-night" class="duel-option" type="button" aria-pressed="false">Night mode</button>
+        <button id="appearance-sound" class="duel-option" type="button" aria-pressed="false">Retro sounds</button>
+        <button id="appearance-motion" class="duel-option" type="button" aria-pressed="true">Animations</button>
+      </div>
+      <label class="volume-control">Sound volume<input id="appearance-volume" type="range" min="0" max="100" step="5"></label>
+    </div>
+  </div>
+</section>

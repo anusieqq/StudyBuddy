@@ -1,9 +1,15 @@
-<button id="nova-pet" class="nova-pet" type="button" aria-label="Make Nova happy">
-  <svg class="nova-character" viewBox="0 0 96 84" shape-rendering="crispEdges" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<button id="cosmo-pet" class="cosmo-pet" type="button" aria-label="Make Cosmo happy" title="Drag Cosmo to move her">
+  <svg class="cosmo-character" viewBox="0 0 96 84" shape-rendering="crispEdges" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <!-- Pixel tracks -->
+    <g class="nv-tracks">
     <path d="M29 70h38v2h3v7h-3v2H29v-2h-3v-7h3Z" fill="#303c30"/>
     <path d="M30 73h36v5H30Z" fill="#87977a"/>
-    <path d="M32 74h4v3h-4Zm8 0h4v3h-4Zm8 0h4v3h-4Zm8 0h4v3h-4Zm8 0h3v3h-3Z" fill="#39483a"/>
+    <svg x="31" y="73" width="36" height="5" viewBox="31 73 36 5" overflow="hidden">
+      <g class="track-treads" fill="#39483a">
+        <path d="M24 74h4v3h-4zm8 0h4v3h-4zm8 0h4v3h-4zm8 0h4v3h-4zm8 0h4v3h-4zm8 0h4v3h-4zm8 0h4v3h-4z"/>
+      </g>
+    </svg>
+    </g>
     <g class="nv-sit">
       <!-- Shell -->
       <path d="M34 33h26v2h4v3h2v29h-2v4h-4v2H34v-2h-4v-4h-2V39h2v-4h4Z" fill="#303c30"/>
@@ -22,15 +28,6 @@
         <g class="chest-symbol chest-flower_badge" fill="#c779a2"><path d="M43 45h5v3h4v5h-4v4h-5v-4h-4v-5h4z"/><path fill="#e2bb62" d="M44 49h4v4h-4z"/></g>
         <g class="chest-symbol chest-spark" fill="#c39850"><path d="M45 45h3v4h5v3h-5v5h-3v-5h-6v-3h6z"/></g>
         <g class="chest-symbol chest-music" fill="#568e87"><path d="M46 46h7v3h-5v7h-3v2h-5v-5h5v-7z"/></g>
-      </g>
-      <!-- Arms behind the books -->
-      <g class="nv-arm-left">
-        <path d="M29 39h5v5h-4v3h-4v4h-4v4h-3v4h-5v-2h-2v-6h3v-5h5v-4h5v-2h4Z" fill="#303c30"/>
-        <path d="M28 42h3v3h-5v4h-5v4h-5v-2h3v-4h5v-3h4Z" fill="#819a87"/>
-      </g>
-      <g class="nv-arm-right">
-        <path d="M62 39h4v2h5v3h5v4h4v4h3v5h-2v2h-5v-4h-3v-4h-4v-4h-4v-3h-3Z" fill="#303c30"/>
-        <path d="M65 42h4v3h5v4h5v4h-4v-3h-4v-4h-4Z" fill="#819a87"/>
       </g>
       <!-- Four books -->
       <g class="nv-load">
@@ -103,9 +100,24 @@
       <g class="nv-cosmetic-hat hat-mushroom"><path d="M27 10h3V6h5V3h19v3h5v4h3v4H27z"/><path fill="#f3e7c4" d="M35 6h4v3h-4zm13-1h4v3h-4zm7 4h3v3h-3z"/></g>
       <g class="nv-cosmetic-hat hat-visorcap"><path d="M29 10h4V6h21v3h5v3h7v2H29z"/><path fill="#a8bd95" d="M34 10h24v2H34z"/></g>
       </g>
+      <!-- Arms are drawn in front of the head during gestures. -->
+      <g class="nv-arm-left">
+        <path d="M29 39h5v5h-4v3h-4v4h-4v4h-3v4h-5v-2h-2v-6h3v-5h5v-4h5v-2h4Z" fill="#303c30"/>
+        <path d="M28 42h3v3h-5v4h-5v4h-5v-2h3v-4h5v-3h4Z" fill="#819a87"/>
+      </g>
+      <g class="nv-arm-right">
+        <path d="M62 39h4v2h5v3h5v4h4v4h3v5h-2v2h-5v-4h-3v-4h-4v-4h-4v-3h-3Z" fill="#303c30"/>
+        <path d="M65 42h4v3h5v4h5v4h-4v-3h-4v-4h-4Z" fill="#819a87"/>
+      </g>
+      <g class="nv-grip-arm nv-grip-left">
+        <path class="grip-outline"/><path class="grip-fill"/><path class="grip-palm"/><path class="grip-hand"/>
+      </g>
+      <g class="nv-grip-arm nv-grip-right">
+        <path class="grip-outline"/><path class="grip-fill"/><path class="grip-palm"/><path class="grip-hand"/>
+      </g>
       <g class="nv-scratch-arm">
         <path fill="#303c30" d="M31 39h4v6h-6v-3h-5v-4h-4v-5h-3V21h3v-4h5v4h-3v11h3v4h4v3z"/>
-        <path fill="var(--nova-paint,#819a87)" d="M29 40h4v3h-5v-4h-4v-4h-3v-4h-2V22h3v10h2v4h4z"/>
+        <path fill="var(--cosmo-paint,#819a87)" d="M29 40h4v3h-5v-4h-4v-4h-3v-4h-2V22h3v10h2v4h4z"/>
         <g class="nv-scratch-hand">
           <path fill="#303c30" d="M20 17h3v-3h6v2h3v5h-3v3h-7v-2h-3z"/>
           <path fill="#d5aa77" d="M23 17h5v2h3v2h-8z"/>
@@ -116,6 +128,6 @@
       <path d="M18 22h2v2h-2Zm-3 3h2v2h-2Zm4 2h2v2h-2Zm52-10h2v2h-2Zm3 3h2v2h-2Z"/>
     </g>
   </svg>
-  <span class="pet-hint" aria-hidden="true">Boop Nova</span>
+  <span class="pet-hint" aria-hidden="true">Boop Cosmo</span>
 </button>
-<span id="nova-reaction" class="sr-only" role="status" aria-live="polite"></span>
+<span id="cosmo-reaction" class="sr-only" role="status" aria-live="polite"></span>

@@ -1,0 +1,36 @@
+<section id="organizer" class="page hidden">
+  <div class="panel organizer-panel">
+    <h1>To Do &amp; notes</h1>
+    <p class="muted">Keep personal study tasks and course notes in one place.</p>
+    <div class="studio-tabs" role="group" aria-label="Organizer sections">
+      <button id="organizer-tasks-tab" class="studio-tab" type="button" aria-pressed="true">To Do</button>
+      <button id="organizer-notes-tab" class="studio-tab" type="button" aria-pressed="false">Notes</button>
+    </div>
+    <label class="organizer-search">Search<input id="organizer-search" type="search" placeholder="Search tasks or notes"></label>
+    <div id="organizer-tasks">
+      <form id="todo-form" class="stack">
+        <h2 id="todo-form-title">Add task</h2>
+        <label>Task title<input name="title" maxlength="160" required></label>
+        <label>Details (optional)<textarea name="detail" maxlength="2000" rows="2"></textarea></label>
+        <div class="student-fields">
+          <label>Due date (optional)<input name="due" type="date"></label>
+          <label>Priority<select name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></label>
+        </div>
+        <div class="career-actions"><button class="primary" type="submit">Save task</button><button id="todo-cancel" class="link hidden" type="button">Cancel edit</button></div>
+      </form>
+      <label class="organizer-filter">Show<select id="todo-filter"><option value="all">All tasks</option><option value="open">Open tasks</option><option value="done">Completed tasks</option></select></label>
+      <div id="todo-list" aria-live="polite"></div>
+    </div>
+    <div id="organizer-notes" class="hidden">
+      <form id="note-form" class="stack">
+        <h2 id="note-form-title">Add note</h2>
+        <label>Note title<input name="title" maxlength="160" required></label>
+        <label>Subject (optional)<input name="subject" maxlength="120" placeholder="e.g. Mathematics"></label>
+        <label>Note text<textarea name="body" maxlength="30000" rows="8" placeholder="Write your study notes here…"></textarea></label>
+        <label class="check-label"><input name="pinned" type="checkbox"> Pin note</label>
+        <div class="career-actions"><button class="primary" type="submit">Save note</button><button id="note-cancel" class="link hidden" type="button">Cancel edit</button></div>
+      </form>
+      <div id="note-list" aria-live="polite"></div>
+    </div>
+  </div>
+</section>

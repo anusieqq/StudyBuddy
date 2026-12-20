@@ -1,0 +1,12 @@
+<header class="training-header">
+  <div class="training-heading">
+    <div><div class="hero-label">Practice studio</div><h1>Cosmo training</h1>
+      <p class="muted">Choose a way to practice with Cosmo.</p></div>
+    <div class="training-seal" aria-hidden="true">✦</div>
+  </div>
+  {% if training_tab != 'missions' %}
+  <nav class="training-tabs" aria-label="Training sections">
+    <button type="button" data-page="missions">{{ icon('spark') }} Back to missions</button>
+  </nav>
+  {% endif %}
+</header>
