@@ -14,6 +14,12 @@ Screenshots use a fictional student workspace and demo data.
 | Flashcard library and revealed answer | Daily exam study plan |
 | <img src="docs/screenshots/03-flashcards.png" width="480" alt="Saved flashcard decks and a revealed answer"> | <img src="docs/screenshots/04-exam-plan.png" width="480" alt="Exam plan with daily topics and quizzes"> |
 
+### Cosmo in motion
+
+Select **Study tip** to see Cosmo carry her books and adjust the stack. This looping preview was captured from the live interface.
+
+<img src="docs/screenshots/cosmo-study-tip.gif" width="442" alt="Animated preview of Cosmo carrying and adjusting a stack of books">
+
 ## Meet Cosmo
 
 The interface uses a retro virtual-pet device theme with a warm plastic case, an LCD-inspired screen and original pixel art. Cosmo waves on arrival, relaxes in her room and brings out a stack of books when suggesting a study session. Use **Study tip** to try the book animation immediately. When you change tabs, Cosmo jumps to a side dock and watches your cursor. She jumps back when you return to a room view. Cosmo also celebrates when clicked and reacts to approaching deadlines. Use **Pause animations** to stop motion. The app also respects the system's reduced-motion preference.
