@@ -82,6 +82,24 @@ try {
     await writeFile(path.join(output,name + '.png'), Buffer.from(shot.data,'base64'));
   }
   await capture('01-cosmo-overview');
+  // Capture the real book-carrying animation inside the room.
+  await evaluate("document.querySelector('#ask-study').click()");
+  const scene = await evaluate("(() => { const r=document.querySelector('#home-scene').getBoundingClientRect(); return {x:Math.round(r.left+scrollX),y:Math.round(r.top+scrollY),width:Math.round(r.width),height:Math.round(r.height),scale:1}; })()");
+  const frames = path.join(temp,'frames');
+  await mkdir(frames);
+  const started = Date.now(), timing = [];
+  for (let i = 0; i < 48; i++) {
+    await sleep(Math.max(0, started + i * 175 - Date.now()));
+    timing.push(Date.now() - started);
+    const frame = await command('Page.captureScreenshot',{format:'png',clip:scene,captureBeyondViewport:false});
+    await writeFile(path.join(frames,String(i).padStart(3,'0') + '.png'),Buffer.from(frame.data,'base64'));
+  }
+  await writeFile(path.join(frames,'timing.json'),JSON.stringify(timing));
+  const gif = spawn(python, ['scripts/assemble_demo_gif.py',frames,path.join(output,'cosmo-study-tip.gif')],
+    {cwd:root,env,windowsHide:true,stdio:'inherit'});
+  const gifCode = await new Promise(resolve => gif.on('exit',resolve));
+  if (gifCode !== 0) throw new Error('Animation assembly failed.');
+  await evaluate("document.querySelector('#dismiss-prompt').click()");
   await evaluate("page('chat'); document.querySelector('#chat-form [name=question]').value='What documents do I need for a social scholarship?'; document.querySelector('#chat-form').requestSubmit()");
   await waitFor(() => evaluate("!!document.querySelector('#messages .bubble a')"), 'sourced chat answer');
   await capture('02-campus-chat');
@@ -90,7 +108,7 @@ try {
   await capture('03-flashcards', 'window.scrollTo({top:document.querySelector("#cards").getBoundingClientRect().top + scrollY - 260,behavior:"instant"})');
   await evaluate("(async () => { page('calendar'); const exam=state.events.find(e => e.type==='exam'); if (!exam) throw Error('No exam'); await window.openExamPlan(exam); })()");
   await capture('04-exam-plan');
-  console.log('Saved four screenshots to ' + output);
+  console.log('Saved four screenshots and the animated Cosmo preview to ' + output);
 } finally {
   if (socket?.readyState === WebSocket.OPEN) {
     socket.send(JSON.stringify({id:999999,method:'Browser.close'}));
