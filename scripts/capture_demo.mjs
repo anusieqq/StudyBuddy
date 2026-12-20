@@ -81,15 +81,50 @@ try {
     const shot = await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     await writeFile(path.join(output,name + '.png'), Buffer.from(shot.data,'base64'));
   }
-  await capture('01-cosmo-overview');
-  // Capture the real book-carrying animation inside the room.
-  await evaluate("document.querySelector('#ask-study').click()");
+  const animationOnly = process.argv.includes('--animation-only');
+  if (!animationOnly) await capture('01-cosmo-overview');
+  // Stage existing UI animation states for the recording, without speech bubbles.
+  await evaluate(`(() => {
+    window.scrollTo({top:0,behavior:'instant'});
+    const style = document.createElement('style'); style.id='capture-style';
+    style.textContent='#cosmo-speech,#notice{display:none!important}';
+    document.head.append(style);
+    const pet = document.querySelector('#cosmo-pet');
+    window.__captureActivity = setInterval(() => document.dispatchEvent(new Event('keydown')),1000);
+    window.__captureStage = name => {
+      window.__captureDrive?.cancel();
+      for (const cls of [...pet.classList]) {
+        if (cls.startsWith('is-idle-') || ['is-waving','is-happy','is-proposing','is-curious','is-hungry'].includes(cls)) pet.classList.remove(cls);
+      }
+      void pet.offsetWidth;
+      if (name === 'book') document.querySelector('#ask-study').click();
+      else if (name === 'happy') pet.click();
+      else if (name === 'wave') pet.classList.add('is-waving');
+      else {
+        pet.classList.add('is-idle-' + name);
+        if (name === 'drive') window.__captureDrive = pet.animate([
+          {transform:'translateX(0)',offset:0},{transform:'translateX(-34%)',offset:.36},
+          {transform:'translateX(-34%)',offset:.46},{transform:'translateX(34%)',offset:.74},
+          {transform:'translateX(34%)',offset:.82},{transform:'translateX(0)',offset:1}
+        ],{duration:6500,easing:'ease-in-out'});
+      }
+    };
+  })()`);
   const scene = await evaluate("(() => { const r=document.querySelector('#home-scene').getBoundingClientRect(); return {x:Math.round(r.left+scrollX),y:Math.round(r.top+scrollY),width:Math.round(r.width),height:Math.round(r.height),scale:1}; })()");
   const frames = path.join(temp,'frames');
   await mkdir(frames);
+  const stages = [['wave',2200],['happy',1900],['scratch',3400],['look',3300],['stretch',2900],
+    ['inspect',3400],['doze',4000],['bounce',2200],['cheer',2400],['book',8000],['drive',6500]];
   const started = Date.now(), timing = [];
-  for (let i = 0; i < 48; i++) {
-    await sleep(Math.max(0, started + i * 175 - Date.now()));
+  let stage = -1, boundary = 0;
+  for (let i = 0; ; i++) {
+    await sleep(Math.max(0, started + i * 150 - Date.now()));
+    const elapsed = Date.now() - started;
+    if (elapsed >= stages.reduce((sum, item) => sum + item[1], 0)) break;
+    if (elapsed >= boundary && stage + 1 < stages.length) {
+      stage++; boundary += stages[stage][1];
+      await evaluate('window.__captureStage(' + JSON.stringify(stages[stage][0]) + ')');
+    }
     timing.push(Date.now() - started);
     const frame = await command('Page.captureScreenshot',{format:'png',clip:scene,captureBeyondViewport:false});
     await writeFile(path.join(frames,String(i).padStart(3,'0') + '.png'),Buffer.from(frame.data,'base64'));
@@ -99,7 +134,14 @@ try {
     {cwd:root,env,windowsHide:true,stdio:'inherit'});
   const gifCode = await new Promise(resolve => gif.on('exit',resolve));
   if (gifCode !== 0) throw new Error('Animation assembly failed.');
-  await evaluate("document.querySelector('#dismiss-prompt').click()");
+  await evaluate(`(() => {
+    clearInterval(window.__captureActivity); window.__captureDrive?.cancel();
+    document.querySelector('#dismiss-prompt').click();
+    const pet=document.querySelector('#cosmo-pet');
+    for (const cls of [...pet.classList]) if (cls.startsWith('is-idle-')) pet.classList.remove(cls);
+    document.querySelector('#capture-style').remove();
+  })()`);
+  if (!animationOnly) {
   await evaluate("page('chat'); document.querySelector('#chat-form [name=question]').value='What documents do I need for a social scholarship?'; document.querySelector('#chat-form').requestSubmit()");
   await waitFor(() => evaluate("!!document.querySelector('#messages .bubble a')"), 'sourced chat answer');
   await capture('02-campus-chat');
@@ -108,7 +150,8 @@ try {
   await capture('03-flashcards', 'window.scrollTo({top:document.querySelector("#cards").getBoundingClientRect().top + scrollY - 260,behavior:"instant"})');
   await evaluate("(async () => { page('calendar'); const exam=state.events.find(e => e.type==='exam'); if (!exam) throw Error('No exam'); await window.openExamPlan(exam); })()");
   await capture('04-exam-plan');
-  console.log('Saved four screenshots and the animated Cosmo preview to ' + output);
+  }
+  console.log('Saved the animated Cosmo preview' + (animationOnly ? '' : ' and four screenshots') + ' to ' + output);
 } finally {
   if (socket?.readyState === WebSocket.OPEN) {
     socket.send(JSON.stringify({id:999999,method:'Browser.close'}));

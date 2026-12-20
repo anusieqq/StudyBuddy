@@ -12,8 +12,14 @@ def main():
     files = sorted(folder.glob('*.png'))
     if not files or len(files) != len(timing):
         raise ValueError('Frame count does not match timing data.')
+    sample_files = files[::max(1, len(files) // 12)][:12]
     with Image.open(files[0]) as first:
-        palette = first.convert('RGB').quantize(colors=256)
+        width, height = first.size
+    swatches = Image.new('RGB', (width * 3, height * ((len(sample_files) + 2) // 3)))
+    for index, file in enumerate(sample_files):
+        with Image.open(file) as frame:
+            swatches.paste(frame.convert('RGB'), ((index % 3) * width, (index // 3) * height))
+    palette = swatches.quantize(colors=256)
     frames = []
     for file in files:
         with Image.open(file) as frame:
