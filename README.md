@@ -1,16 +1,20 @@
 # StudyBuddy
 
-Short synthesized sounds accompany navigation, clicks, Cosmo's study suggestions and duel feedback. Toggle sound in the header and adjust its volume in **Cosmo's room → Device settings**. Audio starts after the first interaction, as required by browsers.
-
-Open **Appearance** to choose a color palette, a custom accent and a background. Four illustrated backgrounds and personal image uploads are available. Device settings for night mode, sounds, volume and animations are also available there. Appearance choices are saved in SQLite, and device preferences are saved in the browser.
-
 Meet Cosmo, a friendly virtual classmate for the **Cosmo Hacks 2026** theme, Tech for Student & Community Life. StudyBuddy brings campus information, deadlines and study practice into one lightweight workspace.
+
+Students often juggle scattered university pages, lecture notes and exam deadlines. Cosmo helps turn those into sourced answers, daily practice and a realistic study plan.
+
+## Meet Cosmo
 
 The interface uses a retro virtual-pet device theme with a warm plastic case, an LCD-inspired screen and original pixel art. Cosmo waves on arrival, relaxes in her room and brings out a stack of books when suggesting a study session. Use **Study tip** to try the book animation immediately. When you change tabs, Cosmo jumps to a side dock and watches your cursor. She jumps back when you return to a room view. Cosmo also celebrates when clicked and reacts to approaching deadlines. Use **Pause animations** to stop motion. The app also respects the system's reduced-motion preference.
 
-Visit **Cosmo's room** to view progress, customize the robot and room, and change night mode or optional retro sounds. Study activities earn XP and unlock new forms at levels 5, 10 and 20. Clicking Cosmo also earns a small amount of XP, with a five-second reward cooldown.
+Visit **Cosmo's room** to view progress and customize the robot and room. Study activities earn XP and unlock new forms at levels 5, 10 and 20. Clicking Cosmo triggers reactions without awarding XP. The daily study-hunger meter fills after three study activities.
 
 The customization studio currently offers 88 free items for testing. Mix body paints, headwear, display colors, antenna signals and chest badges. Customize walls, floors, window views, shelf objects and rugs independently. Selections are saved in SQLite. Study points are still earned from reviews and duels, but customization currently requires no points.
+
+Open **Appearance** to choose a color palette, a custom accent and a background. Device settings for night mode, sounds, volume and animations are also available there. Appearance choices are saved in SQLite, and device preferences are saved in the browser.
+
+Short synthesized sounds accompany navigation, clicks, study suggestions and duel feedback. Browsers enable audio after the first interaction.
 
 ## What works
 
@@ -19,7 +23,6 @@ The customization studio currently offers 88 free items for testing. Mix body pa
 - **Cosmo’s daily plan and spaced repetition** — a daily checklist links reviews, duels and calendar checks. Rate each flashcard after revealing its answer. Reviews are scheduled over 1, 3, 7 and 14 days, with missed duel questions returned to the queue.
 - **Student profile** — add a photo, name, optional email and bio, and multiple education programmes with degree, year, specialty and subjects. Switch the active programme in Campus chat, Campus sources or Calendar. Campus sources and their imported deadlines follow the active university. Manual deadlines remain shared. The profile is local and has no login or password.
 - **Career profile sync** — student name, email and active major populate the career profile. The document builder offers education and an optional profile photo, and uses the student bio for a new introduction. Career-specific edits are preserved. Use **Use student profile details** to copy the student values again.
-- **Student profile** — university, major, year and subjects stored in SQLite.
 - **Campus chat** — add university web pages and ask questions against their indexed text. Answers include links to matching sources. When nothing matches, Cosmo says so. Sources are linked to the university in the student profile.
 - **Calendar** — add, edit or remove manual deadlines and import dates found on pages. Browse by month, select a day or show all deadlines. Cosmo displays upcoming reminders in the dashboard and calendar.
 - **Study studio** — create and save flashcards from pasted notes, a PDF or OCR photo, a topic or the student's major, in that order. Choose Basic, Intermediate or Advanced. Topic and general-knowledge decks are labelled as illustrative.
