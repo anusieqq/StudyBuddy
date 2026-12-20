@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyBuddy · Student workspace</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% from 'icons.html' import icon %}{% include 'icons.html' %}
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon">{{ icon('mark') }}</span><span>StudyBuddy<small>Student workspace</small></span></div>
+  <div class="nav-label">Workspace</div>
+  <nav id="nav">
+    <button class="nav active" data-page="home">{{ icon('home') }} Overview <span>01</span></button>
+    <button class="nav" data-page="chat">{{ icon('chat') }} Campus chat <span>02</span></button>
+    <button class="nav" data-page="calendar">{{ icon('calendar') }} Calendar <span>03</span></button>
+    <button class="nav" data-page="study">{{ icon('book') }} Study studio <span>04</span></button>
+    <button class="nav" data-page="duel">{{ icon('duel') }} Buddy duel <span>05</span></button>
+    <button class="nav" data-page="sources">{{ icon('source') }} Campus sources <span>06</span></button>
+    <button class="nav" data-page="room">{{ icon('home') }} Nova's room <span>07</span></button>
+    <button class="nav" data-page="career">{{ icon('career') }} Career studio <span>08</span></button>
+  </nav>
+  <button class="profile-button" data-page="profile"><span class="profile-icon">{{ icon('user') }}</span><span><b>Student profile</b><small id="profile-mini">Loading…</small></span><span>›</span></button>
+</aside>
+<main>
+  <header class="topbar"><div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><div id="page-title">Overview</div></div><div class="buddy-controls"><div class="status"><i></i> Nova online</div><button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false">Pause animations</button></div></header>
+  <section id="home" class="page">
+    <div class="hero">
+      <div class="hero-copy"><div class="hero-label">Study companion</div><h1>Hey, I'm <em>Nova!</em></h1><p id="greeting">Your friendly campus buddy is ready to help.</p>
+        <div class="hero-actions"><button class="primary" data-page="chat">Talk to Nova <span>→</span></button><button class="link" id="ask-study">Study tip</button></div>
+      </div>
+      <figure class="hero-art"><div class="room-scene" id="home-scene">{% include 'room.html' %}{% include 'nova.html' %}</div><figcaption><span id="nova-form">Mini Nova / 01</span><span>Tap to interact</span></figcaption></figure>
+    </div>
+    <div class="section-head"><h2>At a glance</h2><span class="section-rule" aria-hidden="true"></span></div>
+    <div class="pet-progress"><div><b id="pet-level">Level 1</b><small id="pet-mood">Nova · Content</small></div><div class="xp-track"><i id="xp-fill"></i></div><small id="xp-label"></small><button class="link" data-page="room"><span id="home-points">0 SP</span> · Customize →</button></div>
+    <div id="study-prompt" class="study-prompt hidden"><span>Nova suggests a study break.</span><button class="link" data-page="study">Let's study →</button><button class="link" id="dismiss-prompt" aria-label="Dismiss suggestion">×</button></div>
+    <div class="stats">
+      <button class="stat" data-page="calendar"><span class="stat-icon peach">{{ icon('calendar') }}</span><span><small>Upcoming deadlines</small><strong id="event-count">–</strong></span></button>
+      <button class="stat" data-page="sources"><span class="stat-icon blue">{{ icon('source') }}</span><span><small>Campus sources</small><strong id="source-count">–</strong></span></button>
+      <button class="stat" data-page="study"><span class="stat-icon lilac">{{ icon('book') }}</span><span><small>Study activities</small><strong id="study-count">–</strong></span></button>
+    </div>
+    <div class="dashboard-grid">
+      <div class="panel"><div class="panel-head"><h2><span class="section-number">01</span> Coming up</h2><button class="link" data-page="calendar">Calendar →</button></div><div id="home-events"></div></div>
+      <div class="panel"><div class="panel-head"><h2><span class="section-number">02</span> Study shortcuts</h2></div>
+        <button class="shortcut" data-page="study"><span class="stat-icon lilac">{{ icon('book') }}</span><span><b>Make flashcards</b><small>Turn notes into practice</small></span><em>→</em></button>
+        <button class="shortcut" data-page="duel"><span class="stat-icon peach">{{ icon('duel') }}</span><span><b>Challenge Nova</b><small>Try a timed duel</small></span><em>→</em></button>
+      </div>
+    </div>
+    <div class="panel activity-panel"><div class="panel-head"><h2><span class="section-number">03</span> Recent activity</h2></div><div id="recent-activity"></div></div>
+  </section>
+  <section id="chat" class="page hidden"><div class="panel"><div class="buddy-heading"><div class="buddy-avatar" id="chat-avatar">{{ icon('chat') }}</div><div><h1>Campus chat</h1><p class="muted" id="buddy-status">Nova · Ready to help</p></div></div><p class="muted">Ask about campus procedures. Nova searches your added sources.</p>
+    <div id="messages" class="messages"><div class="bubble buddy">Hi! Ask me about scholarships, enrolment or exams.</div></div>
+    <form id="chat-form" class="inline"><input name="question" placeholder="What documents do I need for a social scholarship?" required><button class="primary">Send →</button></form>
+  </div></section>
+  <section id="calendar" class="page hidden"><div class="panel"><div class="buddy-heading"><div class="buddy-avatar" id="calendar-avatar">{{ icon('calendar') }}</div><div><h1>Calendar</h1><p class="muted" id="calendar-status">Nova · Deadline reminders</p></div></div><div id="calendar-grid"></div><div id="event-list"></div>
+    <h2>Add a deadline</h2><form id="event-form" class="inline"><input name="title" placeholder="Deadline title" required><input name="day" type="date" required><button class="primary">Add</button></form></div></section>
+  <section id="study" class="page hidden"><div class="panel"><h1>Study studio</h1><p class="muted">Upload a text-based PDF or paste notes. Without notes, enter a topic or use your major.</p>
+    <form id="deck-form" class="stack"><label>Lecture notes<textarea name="text" placeholder="Paste lecture text here…"></textarea></label>
+      <label>PDF material<input type="file" name="file" accept=".pdf,application/pdf"></label>
+      <label>Topic (optional)<input name="topic" placeholder="e.g. Sorting algorithms"></label>
+      <label>Difficulty<select name="difficulty"><option>Basic</option><option>Intermediate</option><option>Advanced</option></select></label>
+    <button class="primary">Generate flashcards →</button></form><div id="cards"></div><h2 class="saved-heading">Saved decks</h2><div id="saved-decks"></div>
+  </div></section>
+  <section id="duel" class="page hidden"><div class="panel"><h1>Buddy duel</h1><p class="muted">Practice with a flashcard deck. You have 30 seconds per question.</p>
+    <div id="duel-setup"><label>Choose a deck<select id="deck-select"></select></label><button class="primary" id="start-duel">Start duel</button><button class="link" data-page="study">Create a deck →</button></div>
+    <div id="duel-play"></div>
+  </div></section>
+  <section id="sources" class="page hidden"><div class="panel"><h1>Campus sources</h1><p class="muted">Add public university pages to make them searchable by Nova. Dates in YYYY-MM-DD format are also added to the calendar.</p>
+    <form id="source-form" class="inline"><input name="url" type="url" placeholder="https://university.edu/..." required><button class="primary">Add source</button></form><div id="source-list"></div></div></section>
+  <section id="profile" class="page hidden"><div class="panel"><h1>Student profile</h1><form id="profile-form" class="stack">
+    <label>University<input name="university" required></label><label>Major<input name="major" required></label><label>Year of study<input name="year" type="number" min="1" max="10" required></label><label>Subjects<input name="subjects" placeholder="Algorithms, Databases"></label><button class="primary">Save profile</button>
+  </form></div></section>
+  <section id="room" class="page hidden"><div class="panel"><h1>Nova's room</h1><p class="muted">Customize Nova and her room freely while testing the studio.</p>
+    <div class="room-preview">{% include 'room.html' %}</div>
+    <div class="room-details"><b id="room-form"></b><p id="room-mood" class="muted"></p><div class="xp-track"><i id="room-xp"></i></div><small id="room-xp-label"></small></div>
+    <div class="shop-heading"><h2>Customization studio</h2><strong id="shop-balance">Free testing</strong></div>
+    <p class="muted">Every item is free during testing. Mix and match Nova's look and room decorations.</p>
+    <div class="studio-tabs"><button id="studio-robot" class="studio-tab" aria-pressed="true">Nova</button><button id="studio-room" class="studio-tab" aria-pressed="false">Room</button></div>
+    <div id="studio-categories" class="studio-categories"></div>
+    <div id="cosmetic-shop"></div>
+    <h2 class="saved-heading">Nova's journal</h2><div id="pet-journal"></div>
+    <h2 class="saved-heading">Device settings</h2><div class="device-settings"><button id="night-toggle" class="duel-option" aria-pressed="false">Night mode</button><button id="sound-toggle" class="duel-option" aria-pressed="false">Retro sounds</button></div>
+  </div></section>
+  {% include 'career.html' %}
+  <div id="notice" role="status"></div>
+  <footer>StudyBuddy · Built for student life <span>Demo workspace</span></footer>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='career.js') }}"></script>
+<script src="{{ url_for('static', filename='nova.js') }}"></script>
+</body></html>

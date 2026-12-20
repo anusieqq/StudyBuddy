@@ -1,0 +1,49 @@
+<section id="career" class="page hidden">
+  <div class="panel career-panel">
+    <div class="eyebrow">Career tools</div>
+    <h1>Career studio</h1>
+    <p class="muted">Keep your experience in one library and build a CV or portfolio from the entries you choose.</p>
+    <h2 class="saved-heading">01 · Career profile</h2>
+    <form id="career-profile" class="stack">
+      <label>Full name<input name="name" maxlength="160" placeholder="Your name" required></label>
+      <label>Headline<input name="headline" maxlength="160" placeholder="Computer science student"></label>
+      <div class="career-fields">
+        <label>Email<input name="email" type="email" maxlength="160" placeholder="you@example.com"></label>
+        <label>Location<input name="location" maxlength="160" placeholder="City, country"></label>
+      </div>
+      <button class="primary">Save profile</button>
+    </form>
+  </div>
+  <div class="panel career-panel">
+    <h2>02 · Entry library</h2>
+    <p class="muted">Add projects, experience, certificates and achievements. Write descriptions in your own words.</p>
+    <form id="career-entry-form" class="stack">
+      <label>Category<select name="kind">
+        <option value="project">Project</option><option value="experience">Experience</option>
+        <option value="certificate">Certificate</option><option value="achievement">Achievement</option>
+      </select></label>
+      <label>Title<input name="title" maxlength="160" required placeholder="Project or achievement name"></label>
+      <div class="career-fields">
+        <label>Organization<input name="organization" maxlength="160" placeholder="University, company or issuer"></label>
+        <label>Period<input name="period" maxlength="100" placeholder="2025 – present"></label>
+      </div>
+      <label>Description<textarea name="description" maxlength="5000" placeholder="What did you do? What was the result?"></textarea></label>
+      <label>Link (optional)<input name="url" type="url" maxlength="500" placeholder="https://..."></label>
+      <div class="career-actions"><button class="primary" id="career-entry-save">Add entry</button><button type="button" class="link hidden" id="career-cancel">Cancel edit</button></div>
+    </form>
+    <div id="career-library" class="career-library"></div>
+  </div>
+  <div class="panel career-panel">
+    <h2>03 · Document builder</h2>
+    <p class="muted">Choose entries independently for each document. Your selections and text are saved when you generate.</p>
+    <div class="studio-tabs"><button id="build-cv" class="studio-tab" aria-pressed="true">CV</button><button id="build-portfolio" class="studio-tab" aria-pressed="false">Portfolio</button></div>
+    <label class="career-intro">Introduction<textarea id="career-intro" maxlength="5000" placeholder="Write your own introduction here…"></textarea></label>
+    <h3 class="career-subhead">Include entries</h3>
+    <div id="career-selection"></div>
+    <button id="career-generate" class="primary">Generate CV</button>
+    <div id="career-output" class="hidden">
+      <div class="career-actions"><button id="career-download" class="duel-option">Download HTML</button><button id="career-print" class="duel-option">Print / Save PDF</button></div>
+      <iframe id="career-preview" title="Generated document preview"></iframe>
+    </div>
+  </div>
+</section>

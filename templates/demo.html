@@ -1,0 +1,2 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title }} · Cosmos University</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main><div class="panel"><div class="eyebrow">FICTIONAL DEMO · COSMOS UNIVERSITY</div><h1>{{ title }}</h1><p>{{ body }}</p>{% for event in dates %}<div class="item">{{ event.title }} · {{ event.day }}</div>{% endfor %}<a href="/">← Back to StudyBuddy</a></div></main></body></html>
