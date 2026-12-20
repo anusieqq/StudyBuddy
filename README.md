@@ -1,8 +1,31 @@
 # StudyBuddy
 
-Meet Cosmo, a friendly virtual classmate for the **Cosmo Hacks 2026** theme, Tech for Student & Community Life. StudyBuddy brings campus information, deadlines and study practice into one lightweight workspace.
+## The problem
 
-Students often juggle scattered university pages, lecture notes and exam deadlines. Cosmo helps turn those into sourced answers, daily practice and a realistic study plan.
+Students juggle scattered university pages, lecture notes and exam deadlines. Finding reliable answers and deciding what to study next takes time away from learning.
+
+## Meet Cosmo
+
+StudyBuddy brings campus information, deadlines and study practice into one workspace for **Cosmo Hacks 2026**. Cosmo is a virtual classmate who helps students find sources, plan revision and practise what they have learned.
+
+## What works
+
+- **Learning paths** — generate a visual topic tree from a subject or source links. Read each lesson, take its quiz and track completion. Export the material as flashcards.
+- **Cosmo missions** — explain a flashcard to Cosmo, revisit due cards in a memory expedition, practice difficult questions in a five-minute rescue, or try a timed boss battle. Teach Cosmo uses the configured model when available and a labelled keyword comparison offline. Mission results update the review schedule and journal. Reviewed topics fill the shelf in Cosmo's room, and milestones unlock keepsakes. Breaks never remove earned keepsakes.
+- **Exam study plans** — set a calendar deadline to Exam or Quiz, then choose **Create study plan**. Enter daily available minutes, topics and difficulties. The model uses Cosmo’s duel and repetition memory to propose a dated plan. Without a model, or if generation fails, a labelled rule-based plan is saved. Today's tasks appear in Cosmo’s daily plan. Missed tasks can be rescheduled from the dashboard or calendar, preserving completed work. If time is insufficient, increase the daily minutes or move the exam date.
+- **Cosmo’s daily plan and spaced repetition** — a daily checklist links reviews, duels and calendar checks. Rate each flashcard after revealing its answer. Reviews are scheduled over 1, 3, 7 and 14 days, with missed duel questions returned to the queue.
+- **Student profile** — add a photo, name, optional email and bio, and multiple education programmes with degree, year, specialty and subjects. Switch the active programme in Campus chat, Campus sources or Calendar. Campus sources and their imported deadlines follow the active university. Manual deadlines remain shared. The profile is local and has no login or password.
+- **Career profile sync** — student name, email and active major populate the career profile. The document builder offers education and an optional profile photo, and uses the student bio for a new introduction. Career-specific edits are preserved. Use **Use student profile details** to copy the student values again.
+- **Campus chat** — add university pages and ask questions against their indexed text. Answers link to matching sources. With no added pages, Cosmo can search the web using the university and programme, with a warning to verify the results.
+- **Calendar** — add, edit or remove manual deadlines and import dates found on pages. Browse by month, select a day or show all deadlines. Cosmo displays upcoming reminders in the dashboard and calendar.
+- **Study studio** — create and save flashcards from pasted notes, a PDF or OCR photo, a topic or the student's major, in that order. Choose Basic, Intermediate or Advanced. Topic and general-knowledge decks are labelled as illustrative.
+- **Buddy duel** — timed questions, a score and feedback. The timer pauses when you leave the tab or hide the browser page. Missed questions are saved and prioritized in later rounds.
+- **Cosmo's memory** — the dashboard remembers weak topics, deadlines and recent study activity. A daily hunger meter fills across three study activities, and learning earns XP.
+- **Career studio** — maintain a library of projects, experience, certificates and achievements. Select entries separately for a CV and portfolio, add your own introduction, preview, download HTML or PDF, and print. Career data and the last generated selections are stored in SQLite. Choose a template and document language, attach project images, and download a PDF directly. Optional AI introductions use only selected entries.
+
+## Appearance
+
+StudyBuddy uses a retro pixel-art interface. Cosmo waves, carries books and reacts to study progress. Colors, backgrounds, sounds and animations can be adjusted in **Appearance**.
 
 ## Preview
 
@@ -16,35 +39,11 @@ Screenshots use a fictional student workspace and demo data.
 
 ### Cosmo in motion
 
-Select **Study tip** to see Cosmo carry her books and adjust the stack. This looping preview was captured from the live interface.
+This staged preview shows Cosmo waving, celebrating, scratching her head, looking around, stretching, dozing, carrying books and driving. Speech bubbles are hidden in the recording.
 
-<img src="docs/screenshots/cosmo-study-tip.gif" width="442" alt="Animated preview of Cosmo carrying and adjusting a stack of books">
+<img src="docs/screenshots/cosmo-study-tip.gif" width="442" alt="Animated preview of Cosmo's reactions and idle movements">
 
-## Meet Cosmo
-
-The interface uses a retro virtual-pet device theme with a warm plastic case, an LCD-inspired screen and original pixel art. Cosmo waves on arrival, relaxes in her room and brings out a stack of books when suggesting a study session. Use **Study tip** to try the book animation immediately. When you change tabs, Cosmo jumps to a side dock and watches your cursor. She jumps back when you return to a room view. Cosmo also celebrates when clicked and reacts to approaching deadlines. Use **Pause animations** to stop motion. The app also respects the system's reduced-motion preference.
-
-Visit **Cosmo's room** to view progress and customize the robot and room. Study activities earn XP and unlock new forms at levels 5, 10 and 20. Clicking Cosmo triggers reactions without awarding XP. The daily study-hunger meter fills after three study activities.
-
-The customization studio currently offers 88 free items for testing. Mix body paints, headwear, display colors, antenna signals and chest badges. Customize walls, floors, window views, shelf objects and rugs independently. Selections are saved in SQLite. Study points are still earned from reviews and duels, but customization currently requires no points.
-
-Open **Appearance** to choose a color palette, a custom accent and a background. Device settings for night mode, sounds, volume and animations are also available there. Appearance choices are saved in SQLite, and device preferences are saved in the browser.
-
-Short synthesized sounds accompany navigation, clicks, study suggestions and duel feedback. Browsers enable audio after the first interaction.
-
-## What works
-
-- **Cosmo missions** — explain a flashcard to Cosmo, revisit due cards in a memory expedition, practice difficult questions in a five-minute rescue, or try a timed boss battle. Teach Cosmo uses the configured model when available and a labelled keyword comparison offline. Mission results update the review schedule and journal. Reviewed topics fill the shelf in Cosmo's room, and milestones unlock keepsakes. Breaks never remove earned keepsakes.
-- **Exam study plans** — set a calendar deadline to Exam or Quiz, then choose **Create study plan**. Enter daily available minutes, topics and difficulties. The model uses Cosmo’s duel and repetition memory to propose a dated plan. Without a model, or if generation fails, a labelled rule-based plan is saved. Today's tasks appear in Cosmo’s daily plan. Missed tasks can be rescheduled from the dashboard or calendar, preserving completed work. If time is insufficient, increase the daily minutes or move the exam date.
-- **Cosmo’s daily plan and spaced repetition** — a daily checklist links reviews, duels and calendar checks. Rate each flashcard after revealing its answer. Reviews are scheduled over 1, 3, 7 and 14 days, with missed duel questions returned to the queue.
-- **Student profile** — add a photo, name, optional email and bio, and multiple education programmes with degree, year, specialty and subjects. Switch the active programme in Campus chat, Campus sources or Calendar. Campus sources and their imported deadlines follow the active university. Manual deadlines remain shared. The profile is local and has no login or password.
-- **Career profile sync** — student name, email and active major populate the career profile. The document builder offers education and an optional profile photo, and uses the student bio for a new introduction. Career-specific edits are preserved. Use **Use student profile details** to copy the student values again.
-- **Campus chat** — add university web pages and ask questions against their indexed text. Answers include links to matching sources. When nothing matches, Cosmo says so. Sources are linked to the university in the student profile.
-- **Calendar** — add, edit or remove manual deadlines and import dates found on pages. Browse by month, select a day or show all deadlines. Cosmo displays upcoming reminders in the dashboard and calendar.
-- **Study studio** — create and save flashcards from pasted notes, a PDF or OCR photo, a topic or the student's major, in that order. Choose Basic, Intermediate or Advanced. Topic and general-knowledge decks are labelled as illustrative.
-- **Buddy duel** — timed questions, a score and feedback. The timer pauses when you leave the tab or hide the browser page. Missed questions are saved and prioritized in later rounds.
-- **NPC memory** — the dashboard remembers weak topics, deadlines and recent study activity.
-- **Career studio** — maintain a library of projects, experience, certificates and achievements. Select entries separately for a CV and portfolio, add your own introduction, preview, download HTML or PDF, and print. Career data and the last generated selections are stored in SQLite. Choose a template and document language, attach project images, and download a PDF directly. Optional AI introductions use only selected entries.
+## Language and workspace
 
 Switch the interface between English and Polish using the language menu. Your choice is saved in the browser. With an API key, Cosmo can answer in the question's language. Offline search returns source excerpts, with a Polish translation for the scholarship demo.
 
@@ -52,7 +51,7 @@ On small screens, use **Menu** to switch sections. Browser Back and Forward also
 
 ## Run locally
 
-Use Python 3.12 or newer.
+With Python 3.12 or newer
 
 ~~~powershell
 python -m venv .venv
@@ -61,52 +60,13 @@ python -m pip install -r requirements.txt
 python app.py
 ~~~
 
-On macOS or Linux, activate the environment with `source .venv/bin/activate`.
+Open [localhost:5000](http://127.0.0.1:5000). No API key is required. On macOS or Linux, activate with `source .venv/bin/activate`.
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000). The first launch creates `instance/studybuddy.sqlite` and seeds the fictional Cosmos University workspace. No API key is required.
+For richer demo data, run `python seed_study_examples.py` before starting the app.
 
-For a fuller fictional student history, run `python seed_study_examples.py` once. It adds notes, tasks, deadlines, an exam plan, decks, practice history, career entries, skills and a background gallery image to the current database. Existing profile details and document selections are preserved. Re-running the script makes no changes. **Cosmo training** brings missions and the timed duel together under one navigation entry.
+## Optional AI
 
-## Optional language model
-
-### Google Gemini
-
-1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey). Check your project's free-tier eligibility and [current pricing](https://ai.google.dev/gemini-api/docs/pricing).
-2. Stop StudyBuddy and run `python configure_gemini.py`. Enter the key at the hidden prompt, then restart with `python app.py`.
-3. Open **Student profile → AI connection**, select **Google Gemini**, save and test the connection.
-
-The default model is `gemini-3.5-flash-lite`. Set `GEMINI_MODEL` in the environment or `.env` to change it. Gemini receives the questions and excerpts or study material used by AI features. Google states that free-tier content may be used to improve its products. Avoid sensitive material. Free usage has [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits).
-
-### Local AI with Ollama
-
-1. Install [Ollama for Windows](https://ollama.com/download/windows) and open it.
-2. In PowerShell, download the local model with `ollama pull qwen3:4b`.
-3. Start StudyBuddy with `python app.py`. Open **Student profile → AI connection**, select **Ollama (local)**, and save. Use **Test connection** to check it. The first response may take a while as the model loads.
-
-Local Ollama needs no API key. The `qwen3:4b` download is about 2.5 GB. You can enter another installed model name in the same settings. The selected provider is saved in SQLite. To return to your previous API, select **Configured API**.
-
-StudyBuddy connects to `http://127.0.0.1:11434/v1` by default. Set `OLLAMA_BASE_URL` before starting StudyBuddy if needed. When running StudyBuddy in Docker on Windows or macOS, use `OLLAMA_BASE_URL=http://host.docker.internal:11434/v1` and ensure Ollama is reachable from the container.
-
-### Free testing with Groq
-
-1. Create a key in the [Groq Console](https://console.groq.com/keys) on the Free plan. Free usage has [rate limits](https://console.groq.com/docs/rate-limits).
-2. Stop the running server with Ctrl+C, then run `python configure_ai.py`. Paste the key into the hidden terminal prompt. The helper saves the Groq endpoint, model and key in the local `.env` file, which is excluded from Git.
-3. Run `python app.py`. Open **Student profile → AI connection → Test connection**.
-
-The test sends a short request to Groq. Normal AI features send the relevant questions, excerpts or selected study material to the provider. Keep sensitive information out of test material. The `.env` file contains the key in plain text. Keep it private. Process environment variables take precedence over `.env`.
-
-### Other compatible providers
-
-Set environment variables before starting the app. The example uses an OpenAI-compatible chat completions endpoint.
-
-~~~powershell
-$env:OPENAI_BASE_URL = "https://api.openai.com/v1"
-$env:OPENAI_MODEL = "gpt-4o-mini"
-$env:OPENAI_API_KEY = "your-key"
-python app.py
-~~~
-
-`OPENAI_BASE_URL` should include the API prefix, usually `/v1`. If the provider is unavailable, the app falls back to local generation. `.env.example` lists the variables. The app reads the three AI variables from `.env` and the process environment.
+The demo works without a key. Configure an OpenAI-compatible provider, Gemini or local Ollama for model-generated responses. See [AI setup](docs/ai-setup.md).
 
 ## OCR and reminders
 
@@ -131,10 +91,10 @@ Open [http://localhost:5000](http://localhost:5000). The named volume retains th
 2. Open **Campus chat** and ask “What documents do I need for a social scholarship?” The answer is marked **demo** and links to the fictional source.
 3. Open **Calendar** to show reminders and add a deadline.
 4. Open **Study studio** and import `tests/fixtures/photosynthesis-lecture.pdf`. Generate a draft, edit a card and save the deck.
-5. Open **Cosmo training → Missions → Cosmo Tutor**. Explain a card, omit the role of light, and show the hint and retry. Open **Timed duel** to demonstrate the score and streak.
+5. Open **Cosmo training → Cosmo Tutor**. Explain a card, omit the role of light, and show the hint and retry. Open **Timed duel** to demonstrate the score and streak.
 6. Try **Study tip** to see Cosmo carry her books, then visit **Cosmo's room** to show progress and decorations.
 
-For the weekly report, open **Cosmo training → Missions** and scroll to the knowledge map and report. The overview recommends a next action based on upcoming exams, due Tutor concepts and card reviews.
+For the weekly report, scroll to the report in **Cosmo training**. The overview recommends a next action based on upcoming exams and study history.
 
 ## How it works
 
