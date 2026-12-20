@@ -4,6 +4,16 @@ Meet Cosmo, a friendly virtual classmate for the **Cosmo Hacks 2026** theme, Tec
 
 Students often juggle scattered university pages, lecture notes and exam deadlines. Cosmo helps turn those into sourced answers, daily practice and a realistic study plan.
 
+## Preview
+
+Screenshots use a fictional student workspace and demo data.
+
+| Overview with Cosmo | Campus chat with a source |
+| --- | --- |
+| <img src="docs/screenshots/01-cosmo-overview.png" width="480" alt="StudyBuddy overview with Cosmo and daily study hunger"> | <img src="docs/screenshots/02-campus-chat.png" width="480" alt="Campus chat answer linked to the scholarship source"> |
+| Flashcard library and revealed answer | Daily exam study plan |
+| <img src="docs/screenshots/03-flashcards.png" width="480" alt="Saved flashcard decks and a revealed answer"> | <img src="docs/screenshots/04-exam-plan.png" width="480" alt="Exam plan with daily topics and quizzes"> |
+
 ## Meet Cosmo
 
 The interface uses a retro virtual-pet device theme with a warm plastic case, an LCD-inspired screen and original pixel art. Cosmo waves on arrival, relaxes in her room and brings out a stack of books when suggesting a study session. Use **Study tip** to try the book animation immediately. When you change tabs, Cosmo jumps to a side dock and watches your cursor. She jumps back when you return to a room view. Cosmo also celebrates when clicked and reacts to approaching deadlines. Use **Pause animations** to stop motion. The app also respects the system's reduced-motion preference.
