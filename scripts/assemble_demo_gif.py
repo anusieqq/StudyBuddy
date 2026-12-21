@@ -24,7 +24,8 @@ def main():
     for file in files:
         with Image.open(file) as frame:
             frames.append(frame.convert('RGB').quantize(palette=palette, dither=Image.Dither.NONE))
-    durations = [max(20, b - a) for a, b in zip(timing, timing[1:])] + [175]
+    last_duration = int(sys.argv[3]) if len(sys.argv) > 3 else 175
+    durations = [max(20, b - a) for a, b in zip(timing, timing[1:])] + [last_duration]
     frames[0].save(output, save_all=True, append_images=frames[1:], duration=durations,
                    loop=0, disposal=2, optimize=False)
 

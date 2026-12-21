@@ -10,7 +10,10 @@ StudyBuddy brings campus information, deadlines and study practice into one work
 
 ## What works
 
-- **Learning paths** — generate a visual topic tree from a subject or source links. Read each lesson, take its quiz and track completion. Export the material as flashcards.
+- **Learning paths** — generate a visual topic tree from a subject, links or pasted notes. Read each lesson, take its quiz and track completion. Export the material as flashcards. Source-based offline paths use excerpts and generated completion questions.
+- **Guided study** — **Study now** opens a short session with recall ratings and an optional Teach Cosmo step. **Study together** supports two people taking turns on one device. The knowledge map tracks review progress and offers one-time chests.
+- **Daily recommendations** — the overview highlights a suggested action and a daily mission. The weekly summary counts reviews over the last seven days. **Share my Cosmo** exports a PNG of the current companion.
+- **Friend challenges** — a saved deck can create a portable link with up to five questions and answers. Recipients self-rate recall and can copy their result. Anyone with the link can read its contents. Remote access requires a hosted StudyBuddy address.
 - **Cosmo missions** — explain a flashcard to Cosmo, revisit due cards in a memory expedition, practice difficult questions in a five-minute rescue, or try a timed boss battle. Teach Cosmo uses the configured model when available and a labelled keyword comparison offline. Mission results update the review schedule and journal. Reviewed topics fill the shelf in Cosmo's room, and milestones unlock keepsakes. Breaks never remove earned keepsakes.
 - **Exam study plans** — set a calendar deadline to Exam or Quiz, then choose **Create study plan**. Enter daily available minutes, topics and difficulties. The model uses Cosmo’s duel and repetition memory to propose a dated plan. Without a model, or if generation fails, a labelled rule-based plan is saved. Today's tasks appear in Cosmo’s daily plan. Missed tasks can be rescheduled from the dashboard or calendar, preserving completed work. If time is insufficient, increase the daily minutes or move the exam date.
 - **Cosmo’s daily plan and spaced repetition** — a daily checklist links reviews, duels and calendar checks. Rate each flashcard after revealing its answer. Reviews are scheduled over 1, 3, 7 and 14 days, with missed duel questions returned to the queue.
@@ -42,6 +45,20 @@ Screenshots use a fictional student workspace and demo data.
 This staged preview shows Cosmo waving, celebrating, scratching her head, looking around, stretching, dozing, carrying books and driving. Speech bubbles are hidden in the recording.
 
 <img src="docs/screenshots/cosmo-study-tip.gif" width="442" alt="Animated preview of Cosmo's reactions and idle movements">
+
+### Guided study walkthrough
+
+The preview shows a recall card, its revealed answer and the self-rating step.
+
+<img src="docs/screenshots/guided-study.gif" width="720" alt="Guided study session revealing a flashcard and rating recall">
+
+### More study views
+
+| Guided study | Knowledge map |
+| --- | --- |
+| <img src="docs/screenshots/05-guided-study.png" width="480" alt="Guided recall question"> | <img src="docs/screenshots/06-knowledge-map.png" width="480" alt="Knowledge map with topic progress and chests"> |
+
+<img src="docs/screenshots/07-learning-paths.png" width="640" alt="Study studio learning paths and suggested topics">
 
 ## Language and workspace
 
@@ -86,6 +103,8 @@ docker run --rm -p 5000:5000 -v studybuddy-data:/data studybuddy
 Open [http://localhost:5000](http://localhost:5000). The named volume retains the database between runs. Pass model variables with Docker's `-e` option if needed.
 
 ## Demo in 2–3 minutes
+
+For a shorter walkthrough, see the [90-second demo guide](docs/demo-script.md).
 
 1. Open **Overview**. Cosmo remembers a weak sorting topic and shows three upcoming deadlines.
 2. Open **Campus chat** and ask “What documents do I need for a social scholarship?” The answer is marked **demo** and links to the fictional source.

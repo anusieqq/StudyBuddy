@@ -74,6 +74,7 @@ try {
   await command('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
   await command('Page.navigate',{url:base});
   await waitFor(() => evaluate("typeof state !== 'undefined' && !!state?.hunger"), 'workspace');
+  await evaluate("if (document.querySelector('#welcome-dialog').open) document.querySelector('#welcome-skip').click()");
   await mkdir(output,{recursive:true});
   async function capture(name, position = 'window.scrollTo({top:0,behavior:"instant"})') {
     await evaluate(position);
@@ -81,8 +82,34 @@ try {
     const shot = await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     await writeFile(path.join(output,name + '.png'), Buffer.from(shot.data,'base64'));
   }
+  if (process.argv.includes('--features-only')) {
+    const frames = path.join(temp,'focus-frames'); await mkdir(frames);
+    async function focusFrame(index) {
+      await sleep(600);
+      const shot = await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+      await writeFile(path.join(frames,String(index).padStart(3,'0')+'.png'),Buffer.from(shot.data,'base64'));
+    }
+    await evaluate("window.startFocusSession()");
+    await waitFor(() => evaluate("!!document.querySelector('#focus-content button')"),'study session');
+    await focusFrame(0);
+    await capture('05-guided-study');
+    await evaluate("document.querySelector('#focus-content button').click()");
+    await focusFrame(1);
+    await evaluate("document.querySelector('#focus-content .course-actions button')?.click()");
+    await focusFrame(2);
+    await writeFile(path.join(frames,'timing.json'),JSON.stringify([0,3000,6000]));
+    const gif = spawn(python,['scripts/assemble_demo_gif.py',frames,path.join(output,'guided-study.gif'),'3000'],
+      {cwd:root,env,windowsHide:true,stdio:'inherit'});
+    if (await new Promise(resolve => gif.on('exit',resolve)) !== 0) throw new Error('Focus preview failed.');
+    await evaluate("document.querySelector('#focus-close').click(); page('home')");
+    await capture('06-knowledge-map','document.querySelector("#knowledge-map").scrollIntoView({block:"center",behavior:"instant"})');
+    await evaluate("window.openStudySection('paths')");
+    await capture('07-learning-paths');
+    console.log('Saved feature screenshots and guided-study preview to ' + output);
+  } else {
   const animationOnly = process.argv.includes('--animation-only');
   if (!animationOnly) await capture('01-cosmo-overview');
+  if (!process.argv.includes('--screens-only')) {
   // Stage existing UI animation states for the recording, without speech bubbles.
   await evaluate(`(() => {
     window.scrollTo({top:0,behavior:'instant'});
@@ -141,6 +168,7 @@ try {
     for (const cls of [...pet.classList]) if (cls.startsWith('is-idle-')) pet.classList.remove(cls);
     document.querySelector('#capture-style').remove();
   })()`);
+  }
   if (!animationOnly) {
   await evaluate("page('chat'); document.querySelector('#chat-form [name=question]').value='What documents do I need for a social scholarship?'; document.querySelector('#chat-form').requestSubmit()");
   await waitFor(() => evaluate("!!document.querySelector('#messages .bubble a')"), 'sourced chat answer');
@@ -152,6 +180,7 @@ try {
   await capture('04-exam-plan');
   }
   console.log('Saved the animated Cosmo preview' + (animationOnly ? '' : ' and four screenshots') + ' to ' + output);
+  }
 } finally {
   if (socket?.readyState === WebSocket.OPEN) {
     socket.send(JSON.stringify({id:999999,method:'Browser.close'}));
