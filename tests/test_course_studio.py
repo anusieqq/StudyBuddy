@@ -114,6 +114,16 @@ class CourseStudioTests(unittest.TestCase):
         self.assertEqual(self.client.post(url + '/cards', json={}).status_code, 400)
         self.assertEqual(self.client.post(url, json={'answers':[]}).status_code, 400)
 
+    def test_notes_become_source_lessons(self):
+        notes = 'Chlorophyll absorbs light in chloroplasts. Plants use light energy to produce chemical energy.'
+        course = self.create(topic='Plant biology', notes=notes)
+        self.assertEqual(course['mode'], 'source')
+        lesson = course['modules'][0]['lessons'][0]
+        self.assertIn('Chlorophyll', lesson['body'])
+        self.assertTrue(lesson['quiz'])
+        reopened = self.client.get(f"/api/courses/{course['id']}").json
+        self.assertEqual(reopened['modules'][0]['lessons'][0]['body'], lesson['body'])
+
     def test_legacy_outline_is_repaired_on_restart(self):
         course = self.create(topic='Historia lokalna', language='pl')
         lesson = course['modules'][0]['lessons'][0]
