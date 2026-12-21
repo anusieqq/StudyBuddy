@@ -1,13 +1,16 @@
+{% macro training_art(name) -%}
+<svg class="game-illustration mission-scene" viewBox="0 0 160 96" shape-rendering="crispEdges" aria-hidden="true"><use href="#training-{{ name }}"/></svg>
+{%- endmacro %}
 <section id="missions" class="page hidden">
   <div class="panel mission-hub training-panel">
     {% with training_tab='missions' %}{% include 'training_header.html' %}{% endwith %}
     <div class="training-section-head"><p class="muted">Practice together, revisit tricky ideas and fill your knowledge library.</p></div>
     <div id="training-summary" class="training-summary"></div>
     <div class="mission-grid">
-      <article class="mission-card"><div class="mission-icon rescue-icon" aria-hidden="true">✦</div><small>3 cards</small><h2>5-minute rescue</h2><p>Practice the questions that have caused the most trouble.</p><button class="duel-option" data-mission="rescue">Start rescue</button></article>
-      <article class="mission-card"><div class="mission-icon memory-icon" aria-hidden="true">◷</div><small>Spaced repetition</small><h2>Memory expedition</h2><p>Return to cards that are due for review today.</p><button class="duel-option" data-mission="memory">Start expedition</button></article>
-      <article class="mission-card"><div class="mission-icon teach-icon" aria-hidden="true">✎</div><small>Explain in your words</small><h2>Cosmo Tutor</h2><p>Explain a concept, receive a hint and try again.</p><button class="duel-option" data-mission="teach">Explain a concept</button></article>
-      <article class="mission-card"><div class="mission-icon boss-icon" aria-hidden="true">⚑</div><small>30 seconds per question</small><h2>Timed duel</h2><p>Challenge Cosmo with a deck and track your best streak.</p><button class="duel-option" data-page="duel">Open duel</button></article>
+      <article class="mission-card">{{ training_art('rescue') }}<small>3 cards</small><h2>5-minute rescue</h2><p>Practice the questions that have caused the most trouble.</p><button class="duel-option" data-mission="rescue">Start rescue</button></article>
+      <article class="mission-card">{{ training_art('memory') }}<small>Spaced repetition</small><h2>Memory expedition</h2><p>Return to cards that are due for review today.</p><button class="duel-option" data-mission="memory">Start expedition</button></article>
+      <article class="mission-card">{{ training_art('teach') }}<small>Explain in your words</small><h2>Cosmo Tutor</h2><p>Explain a concept, receive a hint and try again.</p><button class="duel-option" data-mission="teach">Explain a concept</button></article>
+      <article class="mission-card">{{ training_art('duel') }}<small>30 seconds per question</small><h2>Timed duel</h2><p>Challenge Cosmo with a deck and track your best streak.</p><button class="duel-option" data-page="duel">Open duel</button></article>
     </div>
     <p id="mission-loading" class="muted" role="status" hidden>Preparing your mission...</p>
     <div class="section-head"><h2>Knowledge library</h2><span class="section-rule" aria-hidden="true"></span></div>

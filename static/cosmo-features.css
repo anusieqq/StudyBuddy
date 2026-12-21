@@ -1,0 +1,22 @@
+/* Hunger expressions remain visible between short interaction reactions. */
+.cosmo-pet[data-hunger-level]:not(.is-happy):not(.is-proposing):not(.is-feedback-good):not(.is-feedback-bad):not(.is-sleeping) .nv-open-eyes{display:block}
+.cosmo-pet[data-hunger-level]:not(.is-happy):not(.is-proposing):not(.is-feedback-good):not(.is-feedback-bad):not(.is-sleeping) .nv-happy-eyes{display:none}
+.cosmo-pet[data-hunger-level]:not(.is-happy):not(.is-proposing):not(.is-feedback-good):not(.is-feedback-bad):not(.is-sleeping) .nv-smile{display:none}
+.cosmo-pet[data-hunger-level="0"]:not(.is-happy):not(.is-proposing):not(.is-feedback-good):not(.is-feedback-bad):not(.is-sleeping) .nv-worried-mouth{display:block}
+.cosmo-pet[data-hunger-level="0"]:not(.is-happy):not(.is-proposing):not(.is-feedback-good):not(.is-feedback-bad):not(.is-sleeping) .nv-happy-mouth{display:none}
+.cosmo-pet:is([data-hunger-level="1"],[data-hunger-level="2"],[data-hunger-level="3"]):not(.is-happy):not(.is-proposing):not(.is-feedback-good):not(.is-feedback-bad):not(.is-sleeping) .nv-happy-mouth{display:block}
+.cosmo-pet:is([data-hunger-level="1"],[data-hunger-level="2"],[data-hunger-level="3"]):not(.is-happy):not(.is-proposing):not(.is-feedback-good):not(.is-feedback-bad):not(.is-sleeping) .nv-worried-mouth{display:none}
+.cosmo-pet[data-hunger-level="3"]:not(.is-happy):not(.is-proposing):not(.is-feedback-good):not(.is-feedback-bad):not(.is-sleeping) .nv-open-eyes{display:none}
+.cosmo-pet[data-hunger-level="3"]:not(.is-happy):not(.is-proposing):not(.is-feedback-good):not(.is-feedback-bad):not(.is-sleeping) .nv-happy-eyes{display:block}
+.cosmo-feature-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:4}
+.cosmo-feature-art[hidden]{display:none}
+.cosmo-feature-prop{transform-box:fill-box;transform-origin:center}
+.is-feature-playing .nv-arm-left{transform-box:fill-box;transform-origin:85% 15%}
+.is-feature-playing .nv-arm-right{transform-box:fill-box;transform-origin:15% 15%}
+.animations-paused .cosmo-feature-art{display:none}
+@media(prefers-reduced-motion:reduce){.cosmo-feature-art{display:none}}
+
+.is-feature-playing .nv-head{transform-box:fill-box;transform-origin:50% 85%}
+.cosmo-feature-art{image-rendering:pixelated}
+.is-feature-playing:has([data-part="lift-bar"]) .nv-arm-left,
+.is-feature-playing:has([data-part="lift-bar"]) .nv-arm-right{visibility:hidden}

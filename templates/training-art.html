@@ -1,0 +1,56 @@
+{# Original illustrations for Cosmo's training activities. #}
+<svg class="game-art-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+{% macro training(name, sky, far, ground) -%}
+<symbol id="training-{{ name }}" viewBox="0 0 160 96" shape-rendering="crispEdges">
+<path fill="{{ sky }}" d="M0 0h160v96H0z"/>
+<path fill="#c6b995" d="M14 13h3v3h-3zm29 10h2v2h-2zm77-12h4v4h-4zm22 17h3v3h-3z"/>
+<path fill="{{ far }}" d="M0 52h13v-6h15v-7h14v-5h12v5h13v-8h14v-6h10v8h14v8h16v6h16v-7h12v-6h11v24H0z"/>
+<path fill="{{ ground }}" d="M0 67h18v-5h22v-5h80v5h22v5h18v29H0z"/>
+<path fill="#334e50" d="M0 80h19v-4h21v6h23v-3h37v4h27v-5h18v-3h15v21H0z"/>
+<path fill="#73917c" d="M0 91h16v-5h17v6h23v3h48v-3h21v-6h18v4h17v6H0z"/>
+{{ caller() }}
+<path fill="#9db18b" d="M8 80h2v5H8zm4 2h3v3h-3zm124 2h2v5h-2zm4 3h3v3h-3z"/>
+</symbol>
+{%- endmacro %}
+{% call training('rescue','#4f455b','#755b69','#786b67') %}
+{# A rescue ring surrounds a flashcard. #}
+<path fill="#2b3d42" d="M63 24h34v4h9v6h7v8h5v20h-5v8h-7v6h-9v4H63v-4h-9v-6h-7v-8h-5V42h5v-8h7v-6h9z"/>
+<path fill="#e1ae78" d="M64 28h32v4h9v6h6v7h4v14h-4v8h-6v6h-9v4H64v-4h-9v-6h-6v-8h-4V45h4v-7h6v-6h9z"/>
+<path fill="#b96654" d="M64 28h12v9H64zm22 39h10v10H84zM45 45h12v12H45zm58 0h12v12h-12z"/>
+<path fill="#3c5457" d="M64 39h32v4h7v18h-7v5H64v-5h-7V43h7z"/>
+<path fill="#283d44" d="M64 38h30v3h5v25H61V41h3z"/>
+<path fill="#eedab0" d="M64 41h29v3h3v19H64z"/>
+<path fill="#c48160" d="M79 44h7l-6 7h6l-12 11 4-9h-5z"/>
+{% endcall %}
+{% call training('memory','#364c65','#536d85','#527a73') %}
+{# A winding trail of review checkpoints. #}
+<path fill="#b69d75" d="M40 95h24v-7h20v-7h19v-7H91v-6H73v-7h9v-4h9v-4h-9v4H70v8h11v6h12v5H78v7H58v6H40z"/>
+<path fill="#283e49" d="M43 69h28v4h5v8H39v-7h4zm42-15h23v4h5v9H81v-9h4z"/>
+<path fill="#789990" d="M44 70h25v3h5v5H41v-5h3zm42-15h20v3h5v6H83v-6h3z"/>
+<path fill="#d0aa72" d="M69 41h3v20h-3z"/><path fill="#c97b64" d="M72 41h15v4h-4v4H72z"/>
+<path fill="#2f4d4d" d="M18 45h3v8h5v5h-4v7h-5v-7h-5v-5h6zm115 1h3v8h5v5h-5v8h-5v-8h-5v-5h7z"/>
+{% endcall %}
+{% call training('teach','#3f4764','#60678a','#5c7975') %}
+{# A teaching board and Cosmo's attentive face. #}
+<path fill="#293d45" d="M28 25h75v4h5v38h-7v8h-5v-8H39v8h-5v-8h-8V29h2z"/>
+<path fill="#bc9067" d="M29 28h72v3h4v33H29zM34 64h4v9h-4zm62 0h4v9h-4z"/>
+<path fill="#50786d" d="M33 32h68v27H33z"/>
+<path fill="#a9c5a5" d="M39 38h20v2H39zm0 5h14v2H39zm0 6h25v2H39zM70 39h4v-3h9v3h4v8h-4v3h-9v-3h-4z"/>
+<path fill="#293d45" d="M111 43h22v3h5v15h-4v4h-23v-4h-4V47h4z"/>
+<path fill="#89aa94" d="M112 46h20v3h3v10h-4v3h-19v-3h-3V49h3z"/>
+<path fill="#364b46" d="M112 50h20v9h-20z"/><path fill="#e5dca8" d="M115 52h4v4h-4zm9 0h4v4h-4z"/>
+<path fill="#c7966c" d="M111 40h3v5h-3z"/>
+{% endcall %}
+{% call training('duel','#343e5c','#545d80','#526c78') %}
+{# A timed quiz with a glowing stopwatch and answer tiles. #}
+<path fill="#293b48" d="M71 17h18v4h-5v5h11v4h7v7h5v18h-5v8h-7v5H65v-5h-7v-8h-5V37h5v-7h7v-4h10v-5h-4z"/>
+<path fill="#d5a26c" d="M73 19h14v3H73zm4 3h5v7h-5zM66 29h28v4h7v7h4v14h-4v7h-7v4H66v-4h-7v-7h-4V40h4v-7h7z"/>
+<path fill="#e8d8ae" d="M67 34h25v4h6v18h-6v5H68v-5h-7V40h6z"/>
+<path fill="#9d9277" d="M78 36h3v4h-3zm-14 9h4v3h-4zm28 0h4v3h-4zm-14 10h3v4h-3z"/>
+<path fill="#bc705b" d="M78 41h3v5h7v3H78z"/>
+<path fill="#293b48" d="M28 48h18v4h3v16H27V52h1zm86 0h18v4h3v16h-22V52h1z"/>
+<path fill="#88a99a" d="M30 51h14v3h3v11H30zm86 0h14v3h3v11h-17z"/>
+<path fill="#e5c58a" d="M34 56h9v3h-9zm86 0h9v3h-9z"/>
+{% endcall %}
+</defs></svg>

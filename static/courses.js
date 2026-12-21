@@ -5,31 +5,25 @@
   let current = null, selected = null, testing = null, busy = false, mapObserver = null, lastRequest = null;
   const svgNS = 'http://www.w3.org/2000/svg';
   const glyphs = [
-    'M5 6h6l2 2 2-2h6v13h-6l-2 2-2-2H5z M13 8v11',
-    'M13 3l8 5v9l-8 5-8-5V8z M5 8l8 5 8-5 M13 13v9',
-    'M13 3l2 7 7 3-7 2-2 7-3-7-7-2 7-3z',
-    'M5 21V5 M5 5h14l-3 5 3 5H5',
-    'M13 3a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M8 13l3 3 7-8'
+    'M3 5h8v2h4V5h8v15h-8v2h-4v-2H3z M6 8v9h5V9H9V8z M15 9v8h5V8h-3v1z',
+    'M9 3h8v3h4v4h3v7h-4v4H6v-4H2v-7h4V6h3z M9 9v8h8V9z',
+    'M11 2h4v5h3v3h6v4h-5v3h-3v7h-5v-6H8v-4H2v-4h6V7h3z',
+    'M4 3h4v2h14v4h-3v4h3v4H8v7H4z M8 8v6h9v-2h-2v-3h2V8z',
+    'M4 4h4v4h3V4h4v4h3V4h4v10h-3v4h-4v3h5v3H6v-3h5v-3H7v-4H4z'
   ];
   function glyph(index) {
     const svg = document.createElementNS(svgNS,'svg'), path = document.createElementNS(svgNS,'path');
     svg.setAttribute('viewBox','0 0 26 26'); svg.setAttribute('aria-hidden','true');
-    path.setAttribute('d',glyphs[index % glyphs.length]); svg.append(path); return svg;
+    svg.setAttribute('shape-rendering','crispEdges');
+    path.setAttribute('d',glyphs[index % glyphs.length]); path.setAttribute('fill-rule','evenodd');
+    svg.append(path); return svg;
   }
   function pathCover(c) {
     const cover = el('div',undefined,'path-cover');
-    const svg = document.createElementNS(svgNS,'svg'); svg.setAttribute('viewBox','0 0 180 56'); svg.setAttribute('aria-hidden','true');
-    const count = Math.min(7,Math.max(1,c.module_count || 1));
-    const points = Array.from({length:count},(_,i) => 18 + (i+1)*144/(count+1));
-    const lines = document.createElementNS(svgNS,'path');
-    lines.setAttribute('d',points.map((x,i) => 'M90 10 V20 H' + x + ' V' + (i % 2 ? 40 : 35)).join(' '));
-    svg.append(lines);
-    [90,...points].forEach((x,i) => {
-      const circle = document.createElementNS(svgNS,'circle');
-      circle.setAttribute('cx',x); circle.setAttribute('cy',i ? ((i-1)%2 ? 40 : 35) : 10);
-      circle.setAttribute('r',i ? 4 : 6); svg.append(circle);
-    });
-    cover.append(svg); return cover;
+    cover.append(courseIllustration(c)); return cover;
+  }
+  function courseIllustration(c, cls = '') {
+    return window.gameWorldForTopic(c.topic,cls);
   }
   function connectBranch(branch) {
     const svg = branch.querySelector('.skill-lines'), hub = branch.querySelector('.skill-hub');
@@ -87,7 +81,8 @@
     form.querySelector('[type=submit]').disabled = true; $('#course-sample').disabled = true;
     const status = $('#course-status'); status.textContent = 'Generating learning path...';
     try {
-      current = await api('courses',data); selected = null; testing = null;
+      const created = await api('courses',data);
+      current = created; selected = null; testing = null;
       $('#course-create').open = false; form.reset(); render(); await loadList();
       view.scrollIntoView({behavior:'smooth',block:'start'});
       status.textContent = 'Learning path saved.';
@@ -101,7 +96,7 @@
   form.addEventListener('submit',e => {
     e.preventDefault();
     const f = new FormData(form);
-    create({topic:f.get('topic'),level:f.get('level'),scope:f.get('scope'),language:lang(),
+    create({topic:f.get('topic'),level:f.get('level'),scope:f.get('scope'),notes:f.get('notes'),language:lang(),
       links:String(f.get('links') || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean)});
   });
   $('#course-sample').onclick = () => create({topic:lang() === 'pl' ? 'Fotosynteza' : 'Photosynthesis',level:'Basic',language:lang()});
@@ -151,7 +146,9 @@
       const hub = el('div',undefined,'skill-hub');
       hub.append(rawEl('b',String(i+1).padStart(2,'0'),'skill-tier'),localizedEl('strong',m.title));
       const nodes = el('div',undefined,'skill-nodes');
-      branch.append(lines,hub,nodes);
+      const landscape = el('div',undefined,'skill-world');
+      landscape.append(courseIllustration(current,'skill-landscape'),hub);
+      branch.append(lines,landscape,nodes);
       m.lessons.forEach(l => {
         const done = Number(Boolean(l.read)) + Number(l.score !== null && l.score >= .7);
         const b = action('', 'course-node',() => showLesson(l.id));
@@ -166,9 +163,17 @@
       tree.append(branch);
     });
     const article = el('article',undefined,'course-lesson'); article.tabIndex = -1;
+    if (!inTest) article.append(courseIllustration(current,'lesson-landscape'));
     if (!inTest) article.append(action('Back to skill tree','link skill-back',() => tree.scrollIntoView({behavior:'smooth',block:'start'})));
     article.append(el('div',inTest ? 'Lesson quiz' : 'Lesson','hero-label'),localizedEl('h3',lesson.title));
     if (!inTest) {
+    const provenance = el('div',undefined,'material-source');
+    provenance.append(el('small',tr('Material source') + ' · ' + tr(modes[current.mode] || 'Demo outline')));
+    current.sources.forEach(source => {
+      const link = rawEl('a',source.title); link.href = source.url; link.target = '_blank';
+      link.rel = 'noopener noreferrer'; provenance.append(link);
+    });
+    article.append(provenance);
     const body = el('div',undefined,'course-body');
     lesson.body.split(/\n+/).filter(Boolean).forEach(p => body.append(localizedEl('p',p)));
     article.append(body);

@@ -2,6 +2,7 @@
   const todoForm = $('#todo-form'), noteForm = $('#note-form');
   let items = [], notes = [], editingTodo = null, editingNote = null, loading = null;
   let todoDirty = false, noteDirty = false;
+  let notesActive = false;
 
   async function load() {
     if (loading) return loading;
@@ -11,10 +12,16 @@
     try { await loading; } finally { loading = null; }
   }
   function setTab(notesTab) {
+    notesActive = notesTab;
     $('#organizer-tasks').classList.toggle('hidden',notesTab);
     $('#organizer-notes').classList.toggle('hidden',!notesTab);
-    $('#organizer-tasks-tab').setAttribute('aria-pressed',String(!notesTab));
-    $('#organizer-notes-tab').setAttribute('aria-pressed',String(notesTab));
+    for (const [id,selected] of [['organizer-tasks-tab',!notesTab],['organizer-notes-tab',notesTab]]) {
+      const tab = $('#' + id);
+      tab.setAttribute('aria-pressed',String(selected));
+      tab.setAttribute('aria-selected',String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    }
+    document.dispatchEvent(new CustomEvent('organizer-section',{detail:notesTab ? 'notes' : 'tasks'}));
   }
   function resetTodo() {
     editingTodo = null; todoDirty = false; todoForm.reset();
@@ -113,6 +120,14 @@
   }
   $('#organizer-tasks-tab').onclick = () => setTab(false);
   $('#organizer-notes-tab').onclick = () => setTab(true);
+  for (const id of ['organizer-tasks-tab','organizer-notes-tab']) {
+    $('#' + id).addEventListener('keydown',e => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+      e.preventDefault();
+      const next = e.key === 'Home' ? false : e.key === 'End' ? true : !notesActive;
+      setTab(next); $('#' + (next ? 'organizer-notes-tab' : 'organizer-tasks-tab')).focus();
+    });
+  }
   $('#organizer-search').oninput = render; $('#todo-filter').onchange = render;
   todoForm.addEventListener('input',() => todoDirty = true);
   noteForm.addEventListener('input',() => noteDirty = true);

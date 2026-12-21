@@ -63,7 +63,7 @@
     const rect = pet.getBoundingClientRect();
     const visible = rect.width > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
     if (paused || document.hidden || !visible || flight || grab || carry ||
-        ['is-proposing','is-waving','is-happy','is-sleeping','is-curious'].some(c => pet.classList.contains(c))) {
+        ['is-proposing','is-waving','is-happy','is-sleeping','is-curious','is-feature-playing'].some(c => pet.classList.contains(c))) {
       scheduleIdle(3500); return;
     }
     const quiet = Date.now()-lastActivity;
@@ -126,9 +126,9 @@
     stopIdle();
     endFlight();
   }
-  function travel(destination) {
+  function travel(destination, quiet = false) {
     const start = departure; departure = null;
-    if (pet.parentElement === destination) { wave(); return; }
+    if (pet.parentElement === destination) { if (!quiet) wave(); return; }
     if (destination === dockStage && normalWidth) {
       document.documentElement.style.setProperty('--cosmo-dock-width',normalWidth + 'px');
       document.documentElement.style.setProperty('--cosmo-dock-height',(normalWidth * 84 / 96 + 32) + 'px');
@@ -136,6 +136,7 @@
     destination.append(pet);
     pet.classList.toggle('room-pet',destination === room);
     applyRoomPosition(destination);
+    if (quiet) return;
     if (paused || !start || !start.width || !pet.animate) { wave(); return; }
     const finish = pet.getBoundingClientRect();
     if (!finish.width || !finish.height) return;
@@ -690,7 +691,7 @@
     dock.hidden = inRoom;
     document.body.classList.toggle('cosmo-docked',!inRoom);
     dockLabel.textContent = context[page] || 'Cosmo is watching';
-    travel(page === 'home' ? home : page === 'room' ? room : dockStage);
+    travel(page === 'home' ? home : page === 'room' ? room : dockStage,page === 'organizer');
     if (page === 'home') scheduleProposal();
   });
   function animateLook() {
@@ -744,6 +745,9 @@
     feedbackTimer = setTimeout(() => {
       pet.classList.remove('is-feedback-good','is-feedback-bad'); status.textContent = '';
     },2200);
+  });
+  document.addEventListener('cosmo-feature-start',() => {
+    stopIdle(); scheduleIdle(9000);
   });
   // Small reactions to work in the active tab.
   for (const event of ['focusin','change','submit']) document.addEventListener(event, e => {

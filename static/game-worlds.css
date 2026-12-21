@@ -1,0 +1,52 @@
+/* Pixel landscapes are original SVG illustrations shared by the study views. */
+.game-art-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.game-illustration{display:block;width:100%;height:auto;aspect-ratio:5/3;image-rendering:pixelated;overflow:hidden}
+#home>.daily-mission{
+  display:grid;grid-template-columns:clamp(90px,14vw,180px) minmax(0,1fr);
+  padding:16px;gap:10px 16px;align-content:center;align-items:center;border-left:0
+}
+.daily-mission .mission-landscape{
+  width:100%;height:auto;margin:0;grid-row:span 2;aspect-ratio:5/3;
+  border:2px solid var(--case-edge);border-radius:8px
+}
+.daily-mission #daily-mission-start{grid-column:2;justify-self:start}
+.mission-card{overflow:hidden;min-width:0}
+.training-panel .mission-card{padding:0 16px 16px;gap:9px;border-top:0;border-radius:12px}
+.mission-card .mission-scene{
+  width:calc(100% + 32px);max-width:none;margin:0 -16px 5px;
+  border-bottom:3px solid var(--case-edge)
+}
+.mission-card h2{font-size:clamp(19px,2vw,24px)}
+.mission-card .duel-option{min-height:44px}
+.world-banner{
+  display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);
+  gap:18px;align-items:center;padding:12px;margin-bottom:20px;
+  border:1px solid var(--line);border-radius:10px;
+  background:linear-gradient(110deg,var(--screen),var(--paper))
+}
+.world-banner .game-illustration{border-radius:6px;border:2px solid var(--screen-edge)}
+.world-banner h2{font-size:clamp(22px,3vw,34px);margin:5px 0}
+.course-studio.is-testing>.world-banner{display:none}
+.course-tile{overflow:hidden;padding:0 0 12px;gap:8px}
+.course-tile>strong,.course-tile>.course-level,.course-tile>.course-progress{margin:0 12px}
+.course-tile .path-cover{border:0;border-radius:0;overflow:hidden}
+.course-tile .path-cover .game-illustration{height:auto;max-height:150px;fill:initial;stroke:none}
+.skill-world{display:grid;grid-template-columns:clamp(90px,18vw,180px) minmax(0,1fr);align-items:center;gap:12px}
+.skill-world .skill-landscape{border:2px solid var(--screen-edge);border-radius:6px}
+.skill-world .skill-hub{width:auto;padding:6px 10px 6px 6px}
+.course-node{border-radius:10px;min-height:112px}
+.course-node.active{background:var(--screen)}
+.course-node .skill-medal svg{fill:var(--muted);stroke:none}
+.course-node[data-done="2"] .skill-medal{background:#a9d2a4;border-color:#52825c}
+.course-lesson{border-top:4px solid var(--screen-edge)}
+.flashcard-landscape,.lesson-landscape{
+  width:min(180px,100%);height:auto;aspect-ratio:5/3;
+  border-radius:6px;border:1px solid var(--line)
+}
+.lesson-landscape{margin-bottom:14px}
+@media(max-width:680px){
+  .world-banner{grid-template-columns:1fr;gap:10px}
+  .world-banner .game-illustration{max-height:150px;aspect-ratio:auto}
+  .skill-world{grid-template-columns:85px minmax(0,1fr);gap:8px}
+  #home>.daily-mission{grid-template-columns:90px minmax(0,1fr);padding:12px;gap:8px 10px}
+}

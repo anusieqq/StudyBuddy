@@ -2,12 +2,12 @@
   <div class="panel organizer-panel">
     <h1>To Do &amp; notes</h1>
     <p class="muted">Keep personal study tasks and course notes in one place.</p>
-    <div class="studio-tabs" role="group" aria-label="Organizer sections">
-      <button id="organizer-tasks-tab" class="studio-tab" type="button" aria-pressed="true">To Do</button>
-      <button id="organizer-notes-tab" class="studio-tab" type="button" aria-pressed="false">Notes</button>
+    <div class="studio-tabs" role="tablist" aria-label="Organizer sections">
+      <button id="organizer-tasks-tab" class="studio-tab" type="button" role="tab" aria-controls="organizer-tasks" aria-selected="true" aria-pressed="true">To Do</button>
+      <button id="organizer-notes-tab" class="studio-tab" type="button" role="tab" aria-controls="organizer-notes" aria-selected="false" aria-pressed="false" tabindex="-1">Notes</button>
     </div>
     <label class="organizer-search">Search<input id="organizer-search" type="search" placeholder="Search tasks or notes"></label>
-    <div id="organizer-tasks">
+    <div id="organizer-tasks" role="tabpanel" aria-labelledby="organizer-tasks-tab">
       <form id="todo-form" class="stack">
         <h2 id="todo-form-title">Add task</h2>
         <label>Task title<input name="title" maxlength="160" required></label>
@@ -21,7 +21,7 @@
       <label class="organizer-filter">Show<select id="todo-filter"><option value="all">All tasks</option><option value="open">Open tasks</option><option value="done">Completed tasks</option></select></label>
       <div id="todo-list" aria-live="polite"></div>
     </div>
-    <div id="organizer-notes" class="hidden">
+    <div id="organizer-notes" class="hidden" role="tabpanel" aria-labelledby="organizer-notes-tab">
       <form id="note-form" class="stack">
         <h2 id="note-form-title">Add note</h2>
         <label>Note title<input name="title" maxlength="160" required></label>

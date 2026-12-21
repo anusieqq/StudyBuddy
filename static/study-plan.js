@@ -60,6 +60,8 @@
     const card = session.cards[session.index];
     const panel = el('div',undefined,'review-card visual-review');
     const face = el('div',undefined,'flashcard-face');
+    face.append(window.gameWorldForTopic(card.topic,'flashcard-landscape'));
+    face.append(el('small',tr('Material source') + ' · ' + window.materialLabel(card),'material-source'));
     face.append(localizedEl('small',card.topic),el('p',(session.index + 1) + ' / ' + session.cards.length,'muted'),localizedEl('h3',card.question));
     panel.append(face);
     const reveal = el('button','Reveal answer','primary'); reveal.type = 'button';

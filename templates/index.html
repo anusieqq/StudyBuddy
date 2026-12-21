@@ -38,20 +38,34 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='cosmo-grip-2') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='visuals.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='cosmo-experience.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='workspace-navigation.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='game-worlds.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='cosmo-features.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='focus-session.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='workspace-clarity.css') }}">
 </head>
 <body>
 {% from 'icons.html' import icon %}{% include 'icons.html' %}
+{% include 'game-art.html' %}
+{% include 'topic-art.html' %}
+{% include 'training-art.html' %}
+{% include 'cosmo-scenes.html' %}
+{% from 'game-illustration.html' import world %}
 <aside class="sidebar">
   <div class="brand"><span class="brand-icon">{{ icon('mark') }}</span><span>StudyBuddy<small>Student workspace</small></span></div>
   <button id="mobile-menu" class="mobile-menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <div class="nav-label">Workspace</div>
   <nav id="nav">
+    <span class="nav-group">Planning</span>
     <button class="nav active" data-page="home">{{ icon('home') }} Overview <span>01</span></button>
-    <button class="nav" data-page="chat">{{ icon('chat') }} Campus chat <span>02</span></button>
-    <button class="nav" data-page="calendar">{{ icon('calendar') }} Calendar <span>03</span></button>
     <button class="nav" data-page="organizer">{{ icon('todo') }} To Do &amp; notes <span>04</span></button>
+    <button class="nav" data-page="calendar">{{ icon('calendar') }} Calendar <span>03</span></button>
+    <span class="nav-group">Learning</span>
     <button class="nav" data-page="study">{{ icon('book') }} Study studio <span>05</span></button>
     <button class="nav" data-page="missions">{{ icon('spark') }} Cosmo training <span>06</span></button>
+    <button class="nav" data-page="chat">{{ icon('chat') }} Campus chat <span>02</span></button>
+    <span class="nav-group">Personal</span>
     <button class="nav" data-page="room">{{ icon('home') }} Cosmo's room <span>07</span></button>
     <button class="nav" data-page="career">{{ icon('career') }} Career studio <span>08</span></button>
     <button class="nav" data-page="appearance">{{ icon('palette') }} Appearance <span>09</span></button>
@@ -60,6 +74,7 @@
 </aside>
 <main>
   <header class="topbar"><div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><div id="page-title">Overview</div></div><div class="buddy-controls">
+    <button class="workspace-search-trigger" id="workspace-search-trigger" type="button" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Find a tool</span><kbd>Ctrl K</kbd></button>
     <button id="ai-indicator" class="status ai-indicator" type="button" data-state="checking" title="Check AI connection"><i aria-hidden="true"></i><span role="status">Checking AI...</span></button>
     <label class="language-picker">{{ icon('globe') }}<span>Language</span><select id="language-select" data-i18n-skip aria-label="Language"><option value="en">English</option><option value="pl">Polski</option></select></label>
     <details class="quick-settings"><summary>Settings</summary><div>
@@ -67,12 +82,16 @@
       <button id="motion-toggle" class="motion-toggle sound-control" type="button" aria-pressed="false">{{ icon('pause') }}<span>Pause animations</span></button>
     </div></details>
   </div></header>
+  <nav class="mobile-shortcuts" aria-label="Quick navigation">
+    <button data-page="home">Overview</button><button data-page="study">Study studio</button>
+    <button data-page="calendar">Calendar</button><button data-page="missions">Cosmo training</button>
+  </nav>
   <div id="connection-warning" class="connection-warning hidden" role="alert">
     <span>Could not load your workspace. Check the connection and try again.</span><button id="retry-workspace" type="button" class="link">Retry</button>
   </div>
   <p id="translation-notice" class="muted" role="status" hidden>Nie udało się przetłumaczyć części treści. Sprawdź połączenie AI i odśwież stronę.</p>
   <section id="home" class="page">
-    <section class="start-hub panel"><div class="hero-label">Start here</div><h2>What would you like to do today?</h2>
+    <details class="start-hub panel"><summary><span class="hero-label">Start here</span><b>Quick actions</b></summary>
       <div class="start-actions">
         <button class="shortcut" id="start-exam"><span class="quick-icon" aria-hidden="true">{{ icon('calendar') }}</span><b>Study for an exam</b><small>Plan your preparation</small></button>
         <button class="shortcut" id="start-home-review"><span class="quick-icon" aria-hidden="true">{{ icon('source') }}</span><b>Review flashcards</b><small>Practice what is due</small></button>
@@ -80,14 +99,33 @@
         <button class="shortcut" data-page="chat"><span class="quick-icon" aria-hidden="true">{{ icon('chat') }}</span><b>Find campus information</b><small>Ask about university procedures</small></button>
         <button class="shortcut" data-page="missions"><span class="quick-icon" aria-hidden="true">{{ icon('spark') }}</span><b>Cosmo training</b><small>Practice with Cosmo</small></button>
       </div>
-      <div id="home-recommendation" class="recommendation"></div><div id="home-weekly" class="weekly-mini"></div>
-    </section>
+      <div id="home-weekly" class="weekly-mini"></div>
+    </details>
     <div class="hero">
       <div class="hero-copy"><div class="hero-label">Study companion</div><h1>Hey, I'm <em>Cosmo!</em></h1><p id="greeting">Your friendly campus buddy is ready to help.</p>
-        <div class="hero-actions"><button class="primary" data-page="chat">Talk to Cosmo <span>→</span></button><button class="link tip-button" id="ask-study" data-sfx="silent">{{ icon('spark') }}<span>Study tip</span></button></div>
+        <div id="home-recommendation" class="recommendation"></div>
+        <div class="focus-entry"><button id="focus-start" class="link" type="button">Study now →</button>
+          <button id="focus-together" class="link" type="button">Study together</button></div>
+        <div class="hero-actions"><button class="link tip-button" id="ask-study" data-sfx="silent">{{ icon('spark') }}<span>Study tip</span></button><button class="link" id="share-cosmo">Share my Cosmo</button><button class="link" id="demo-guide-open" type="button">Demo guide</button></div>
       </div>
       <figure class="hero-art"><div class="screen-top" aria-hidden="true"><span><i></i> Cosmo · Live view</span><span class="signal-bars"><b></b><b></b><b></b><b></b></span></div><div class="room-scene" id="home-scene">{% include 'room.html' %}{% include 'cosmo.html' %}</div><figcaption><span id="cosmo-form">Mini Cosmo / 01</span><span>Tap to interact</span></figcaption></figure>
     </div>
+    <button class="link reopen-guide" id="show-getting-started" type="button" hidden>Getting started</button>
+    <section id="getting-started" class="panel getting-started hidden" aria-labelledby="getting-started-title">
+      <div class="guide-heading"><div><div class="hero-label">Start here</div><h2 id="getting-started-title">Your first study session</h2></div>
+        <button id="dismiss-getting-started" class="link" type="button">Dismiss guide</button></div>
+      <p class="muted">Follow these steps to turn your own notes into practice.</p>
+      <div class="guide-actions">
+        <button type="button" data-guide-action="profile"><b>1 · Student profile</b><small>Add your study details</small></button>
+        <button type="button" data-guide-action="generate"><b>2 · Make flashcards</b><small>Use your lecture notes</small></button>
+        <button type="button" data-guide-action="practice"><b>3 · Start review</b><small>Try a short session</small></button>
+      </div>
+    </section>
+    <section class="panel daily-mission">{{ world('quest','mission-landscape') }}<div><div class="hero-label">Today's mission</div><h2 id="mission-title">Practice with Cosmo</h2><p id="mission-reason" class="muted"></p></div><button id="daily-mission-start" class="primary">Start mission →</button></section>
+    <section class="panel knowledge-panel"><div class="panel-head"><div><div class="hero-label">Study progress</div><h2>Knowledge map</h2></div><button class="link" data-page="missions">Training →</button></div>
+      <p class="muted">Progress reflects reviewed flashcards. Select a topic to practice.</p>
+      <div id="knowledge-map"></div>
+    </section>
     {% include 'hunger.html' %}
     <details class="panel daily-panel" id="daily-panel">
       <summary class="panel-head"><h2>Cosmo’s daily plan</h2><small id="daily-progress"></small></summary>
@@ -271,6 +309,56 @@
     <div id="exam-plan-view" class="hidden"></div>
     <p id="exam-plan-message" role="status" class="muted"></p>
   </dialog>
+  <dialog id="welcome-dialog" class="experience-dialog">
+    <div class="hero-label">Welcome to StudyBuddy</div><h2>What brings you here?</h2>
+    <p class="muted">Choose a starting point. You can always explore the other tools later.</p>
+    <div class="welcome-options">
+      <button data-welcome="focus">Study now</button>
+      <button data-welcome="exam">Prepare for an exam</button>
+      <button data-welcome="cards">Turn notes into flashcards</button>
+      <button data-welcome="review">Review what I learned</button>
+      <button data-welcome="chat">Find campus information</button>
+    </div>
+    <button id="welcome-skip" class="link">Explore on my own</button>
+  </dialog>
+  <dialog id="focus-dialog" class="focus-dialog" aria-labelledby="focus-heading">
+    <div class="focus-top"><div class="hero-label">Cosmo study session</div><button id="focus-close" class="link" type="button">Close</button></div>
+    <h2 id="focus-heading">Study now</h2>
+    <progress id="focus-progress" max="4" value="0" aria-label="Session progress"></progress>
+    <p id="focus-status" class="muted" role="status" aria-live="polite"></p>
+    <div id="focus-content"></div>
+  </dialog>
+  <dialog id="demo-guide" class="experience-dialog" aria-labelledby="demo-guide-title">
+    <div class="hero-label">Cosmo Hacks</div><h2 id="demo-guide-title">Demo guide</h2>
+    <p class="muted">A short walkthrough using your workspace.</p>
+    <div id="demo-guide-steps" class="guide-steps"></div>
+    <button id="demo-guide-close" class="link" type="button">Close</button>
+  </dialog>
+  <dialog id="workspace-search" class="workspace-search-dialog" aria-label="Find a tool">
+    <div class="search-input-row"><span aria-hidden="true">⌕</span><input id="workspace-query" type="search" placeholder="Search tools and actions" autocomplete="off" aria-label="Search tools and actions"><button id="close-workspace-search" type="button" class="link">Close</button></div>
+    <p class="search-caption">Tools and actions</p><div id="workspace-search-results"></div>
+    <p class="search-hint">Use ↑ ↓ to navigate and Enter to open.</p>
+  </dialog>
+  <dialog id="share-dialog" class="experience-dialog">
+    <div class="hero-label">Cosmo collectible</div><h2>Share my Cosmo</h2>
+    <p class="muted">Your card includes Cosmo's appearance and level. Your study materials stay private.</p>
+    <label class="check-label"><input id="share-weekly" type="checkbox"> Include weekly study summary</label>
+    <canvas id="cosmo-share-preview" width="720" height="900" aria-label="Cosmo collectible card preview"></canvas>
+    <div class="course-actions"><button id="download-cosmo" class="primary">Download card</button><button id="close-share" class="link">Close</button></div>
+  </dialog>
+  <dialog id="evolution-dialog" class="experience-dialog">
+    <div class="hero-label">Achievement unlocked</div><h2>Cosmo evolved!</h2>
+    <div class="evolution-art" aria-hidden="true"></div>
+    <p id="evolution-level"></p>
+    <div class="course-actions"><button id="evolution-share" class="primary">Share my Cosmo</button><button id="close-evolution" class="link">Continue</button></div>
+  </dialog>
+  <dialog id="challenge-dialog" class="experience-dialog">
+    <div class="hero-label">Study together</div><h2>Challenge a friend</h2>
+    <p class="muted">Create a link with up to five questions and answers from this deck. Anyone with the link can read them.</p>
+    <label>Challenge link<input id="challenge-url" readonly></label>
+    <div class="course-actions"><button id="copy-challenge" class="primary">Copy link</button><button id="close-challenge" class="link">Close</button></div>
+    <p id="challenge-status" role="status"></p>
+  </dialog>
   <div id="notice" role="status"></div>
   <footer>StudyBuddy · Built for student life <span>{% if has_examples %}Example records included{% else %}Demo workspace{% endif %}</span></footer>
 </main>
@@ -283,6 +371,7 @@
 <script src="{{ url_for('static', filename='i18n.js') }}"></script>
 <script src="{{ url_for('static', filename='content-language.js') }}"></script>
 <script src="{{ url_for('static', filename='audio.js') }}"></script>
+<script src="{{ url_for('static', filename='game-worlds.js') }}"></script>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 <script src="{{ url_for('static', filename='study-studio.js') }}"></script>
 <script src="{{ url_for('static', filename='study-ideas.js') }}"></script>
@@ -292,6 +381,11 @@
 <script src="{{ url_for('static', filename='deck-editor.js') }}"></script>
 <script src="{{ url_for('static', filename='courses.js') }}"></script>
 <script src="{{ url_for('static', filename='workspace-insights.js') }}"></script>
+<script src="{{ url_for('static', filename='challenge-codec.js') }}"></script>
+<script src="{{ url_for('static', filename='cosmo-experience.js') }}"></script>
+<script src="{{ url_for('static', filename='focus-session.js') }}"></script>
+<script src="{{ url_for('static', filename='demo-guide.js') }}"></script>
+<script src="{{ url_for('static', filename='workspace-navigation.js') }}"></script>
 <script src="{{ url_for('static', filename='exam-plan.js') }}"></script>
 <script src="{{ url_for('static', filename='organizer.js') }}"></script>
 <script src="{{ url_for('static', filename='student.js') }}"></script>
@@ -301,4 +395,5 @@
 <script src="{{ url_for('static', filename='reminders.js') }}"></script>
 <script src="{{ url_for('static', filename='cosmo.js', v='cosmo-grip-2') }}"></script>
 <script src="{{ url_for('static', filename='cosmo-hunger.js') }}"></script>
+<script src="{{ url_for('static', filename='cosmo-features.js') }}"></script>
 </body></html>

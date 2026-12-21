@@ -39,7 +39,7 @@
       save.disabled = true;
       try {
         const result = await api(existing ? 'decks/' + deck.id + '/edit' : 'decks/save',
-          {topic:topic.value,difficulty:deck.difficulty,origin:deck.origin,cards});
+          {topic:topic.value,difficulty:deck.difficulty,origin:deck.origin,mode:deck.mode,cards});
         area.hidden = true; area.replaceChildren();
         displayCards({...deck,...result,reviewed:false}); await refresh(); notify('Deck saved.','success');
       } catch (error) { notify(error.message); save.disabled = false; }

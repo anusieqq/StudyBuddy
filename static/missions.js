@@ -75,6 +75,7 @@
     for (let i=0;i<session.total;i++) meter.append(el('i',undefined,i <= session.index ? 'lit' : ''));
     meter.setAttribute('aria-hidden','true');
     const face = el('div',undefined,'flashcard-face');
+    face.append(window.trainingArt(kind === 'boss' ? 'duel' : kind,'flashcard-landscape'));
     face.append(localizedEl('h2',question.question));
     sessionArea.append(el('small',labels[kind] + ' · ' + (session.index+1) + ' / ' + session.total,'muted'),
       el('small',session.mode === 'ai' ? 'AI questions' : 'Practice from saved cards','muted'),meter,face);

@@ -1,0 +1,73 @@
+/* Keep the pixel typography for headings and give supporting text room to breathe. */
+:root.night-mode {
+  --muted: color-mix(in srgb, var(--ink) 76%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 30%, var(--paper));
+}
+small, .muted, .hero-label, .nav-group {
+  font-size: max(14px, 0.875rem);
+}
+.hero-label, .nav-group {
+  letter-spacing: .07em;
+}
+.studio-tab, .sidebar .nav, .training-tabs button {
+  line-height: 1.35;
+}
+.studio-tab:focus-visible, .guide-actions button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+#home > .getting-started, #home > .reopen-guide { order: 1; grid-column: 1 / -1; }
+#home > .reopen-guide { align-self: flex-start; }
+#home .reopen-guide[hidden] { display: none; }
+.getting-started {
+  border: 1px solid var(--screen-edge);
+  background: var(--paper);
+  padding: clamp(16px, 2vw, 24px);
+}
+.guide-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.guide-heading h2 { margin: 4px 0 8px; }
+.guide-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.guide-actions button {
+  text-align: left;
+  padding: 14px;
+  min-height: 76px;
+  background: var(--case);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.guide-actions button:hover {
+  background: var(--screen);
+  border-color: var(--screen-edge);
+}
+.guide-actions small { margin-top: 4px; }
+#home .recommendation:not(:empty) {
+  background: var(--screen);
+  border-left: 4px solid var(--orange);
+  padding: 16px;
+  gap: 10px;
+}
+#home .recommendation b { font-size: 19px; }
+#home .recommendation .primary {
+  margin: 0;
+  min-height: 44px;
+  white-space: normal;
+  text-align: left;
+}
+#home .focus-entry { margin: 6px 0; gap: 8px 16px; }
+#home .focus-entry .link, .guide-heading .link { min-height: 40px; }
+.focus-recap { display: grid; gap: 6px; margin: 12px 0; }
+.focus-recap progress { width: 100%; accent-color: var(--screen-edge); }
+@media (max-width: 760px) {
+  .guide-actions { grid-template-columns: 1fr; }
+  .guide-heading { flex-wrap: wrap; }
+}

@@ -1,0 +1,217 @@
+{# Original pixel props. Parts marked data-part move independently. #}
+{% macro scene(name) -%}
+<template id="cosmo-scene-{{ name }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 84" shape-rendering="crispEdges">
+{{ caller() }}
+</svg></template>
+{%- endmacro %}
+{% call scene('study') %}
+<path fill="#303c30" d="M17 44h5v-2h10v1h8v3h5v3h6v-3h5v-3h8v-1h10v2h5v22h-6v2H60v-1H50v3h-6v-3H34v1H23v-2h-6z"/>
+<path fill="#9b624f" d="M19 46h24v4h5v17h-7v-2H23v-2h-4zm32 4h5v-4h21v17h-4v2H55v2h-7z"/>
+<path fill="#e1c38f" d="M22 44h11v2h7v3h5v3h3v12h-6v-3H30v-1h-8zm28 8h4v-3h5v-3h12v-2h4v16h-9v1H54v3h-6z"/>
+<path fill="#f3e7c4" d="M24 45h9v2h6v3h4v3h3v8h-5v-3H29v-1h-5zm27 8h4v-3h5v-3h11v-2h2v12h-9v1H54v3h-4z"/>
+<path fill="#b9a67e" d="M27 48h7v1h5v2h-5v-1h-7zm0 4h9v1h5v2h-5v-1h-9zm32-1h5v-2h6v1h-5v2h-6zm-3 4h7v-2h7v1h-6v2h-8z"/>
+<g data-part="page">
+  <path fill="#d9c297" d="M48 52h4v-3h6v-3h13v13h-9v1h-8v2h-6z"/>
+  <path fill="#f6e8c1" d="M48 51h4v-3h6v-2h12v11h-9v1h-7v3h-6z"/>
+  <path fill="#c6ae82" d="M55 50h5v1h-5zm6-2h7v1h-7zm-8 5h7v1h-7zm8-2h7v1h-7z"/>
+</g>
+<path fill="#bd765c" d="M39 61h3v8h-2v-2h-1z"/>
+<path fill="#303c30" d="M17 51h5v2h2v5h-2v2h-5v-2h-2v-5h2zm56 0h5v2h2v5h-2v2h-5v-2h-2v-5h2z"/>
+<path fill="#d5aa77" d="M18 53h3v2h1v3h-4zm56 0h3v5h-4v-3h1z"/>
+{% endcall %}
+{% call scene('calendar') %}
+<path fill="#303c30" d="M22 36h48v3h4v27h-4v3H23v-3h-3V40h2z"/>
+<path fill="#ac7858" d="M23 41h48v23h-3v3H25v-3h-2z"/>
+<path fill="#f0dfb8" d="M25 42h44v20h-3v2H25z"/>
+<path fill="#ba6957" d="M23 39h48v7H23z"/>
+<path fill="#e8ae78" d="M25 40h44v3H25z"/>
+<path fill="#38483b" d="M29 34h4v7h-4zm30 0h4v7h-4z"/>
+<g data-part="page">
+  <path fill="#f6e9c6" d="M25 46h42v15h-3v2H25z"/>
+  <path fill="#c3a87e" d="M29 49h35v1H29zm0 5h35v1H29zm0 5h35v1H29zm6-11h1v13h-1zm7 0h1v13h-1zm7 0h1v13h-1zm7 0h1v13h-1z"/>
+  <g data-part="mark"><path fill="#c56c59" d="M50 54h6v1h-5v4h5v-3h1v4h-7z"/></g>
+  <path fill="#ddc59b" d="M63 59h4v2h-3v2h-2v-2h1z"/>
+</g>
+<path fill="#303c30" d="M69 51h5v2h2v5h-2v2h-5v-2h-2v-5h2z"/><path fill="#d5aa77" d="M70 53h3v2h1v3h-4z"/>
+{% endcall %}
+{% call scene('mirror') %}
+<path fill="#303c30" d="M75 10h10v2h4v4h3v21h-3v4h-5v3h-3v12h-5V44h-3v-3h-4v-5h-2V17h3v-4h5z"/>
+<path fill="#c49763" d="M75 12h10v3h3v4h2v16h-3v4h-5v3h-6v-3h-4v-4h-2V19h2v-4h3zm3 31h3v11h-3z"/>
+<path fill="#769eaa" d="M75 16h10v3h3v15h-3v3H74v-3h-2V20h3z"/>
+<path fill="#b9d1c2" d="M75 19h8v2h3v11H74V22h1z"/>
+<path fill="#526e61" d="M75 23h10v7H75z"/><path fill="#e8e8b9" d="M76 25h3v2h-3zm5 0h3v2h-3z"/>
+<path fill="#e4d8ac" d="M74 19h2v2h-2zm10 13h2v2h-2z"/>
+<g data-part="glint"><path fill="#f7ebc7" d="M86 10h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></g>
+<g data-part="hand"><path fill="#303c30" d="M63 40h5v3h4v5h-3v3h-5v-3h-3v-5h2z"/><path fill="#d5aa77" d="M64 42h3v3h3v3h-5v-2h-2v-2h1z"/></g>
+{% endcall %}
+{% call scene('chat') %}
+<g data-part="bubble"><path fill="#303c30" d="M64 9h23v3h4v15h-4v3H74l-7 6v-6h-5v-3h-3V13h5z"/><path fill="#8fc2ca" d="M64 12h22v3h3v10h-3v3H73l-4 4v-4h-6v-3h-2V15h3z"/><path fill="#476b76" d="M66 19h4v3h-4zm7 0h4v3h-4zm7 0h4v3h-4z"/></g>
+{% endcall %}
+{% call scene('organizer') %}
+<path fill="#303c30" d="M27 38h36v3h4v26h-4v3H27v-3h-3V42h3z"/><path fill="#e9d8ae" d="M28 41h34v3h3v21h-4v2H28z"/><path fill="#809e83" d="M27 41h5v26h-5z"/>
+<g data-part="mark"><path fill="#64866b" d="M35 46h2v2h2v-3h2v4h-2v2h-3v-2h-1zm0 8h2v2h2v-3h2v4h-2v2h-3v-2h-1z"/></g>
+<path fill="#ae9a75" d="M44 47h15v2H44zm0 8h15v2H44zm-8 7h23v2H36z"/>
+<g data-part="hand"><path fill="#303c30" d="M60 58l15-18 5 4-15 18-7 3z"/><path fill="#d8a85e" d="M61 58l14-16 3 3-14 16-5 2z"/><path fill="#bc7058" d="M75 42l2-3 4 4-3 3z"/></g>
+{% endcall %}
+{% call scene('map') %}
+<path fill="#303c30" d="M19 46l17-5 15 4 17-5 9 4v21l-18 5-15-4-18 5-7-4z"/><path fill="#dcc18c" d="M21 48l15-5 15 4 17-5 7 3v18l-16 5-15-4-18 5-5-3z"/>
+<path fill="#749781" d="M24 52h9v-4h5v5h8v5h8v-6h7v-5h8v4h-5v6h-7v6H44v-4h-9v-5H24z"/>
+<g data-part="flag"><path fill="#303c30" d="M56 19h3v30h-3z"/><path fill="#c87960" d="M59 20h15v4h-3v4H59z"/><path fill="#efc785" d="M57 18h3v3h-3z"/></g>
+{% endcall %}
+{% call scene('missions') %}
+<g data-part="lift-arms" fill="none" stroke-linejoin="miter" shape-rendering="crispEdges">
+  <path data-arm="outline" stroke="#303c30" stroke-width="6" d="M30 41L20 46 24 44M64 41L76 46 72 44"/>
+  <path data-arm="paint" stroke="#87977a" stroke-width="3" d="M30 41L20 46 24 44M64 41L76 46 72 44"/>
+</g>
+<g data-part="lift-bar">
+  <path fill="#303c30" d="M13 42h5v-6h8v4h44v-4h8v6h5v5h-5v6h-8v-4H26v4h-8v-6h-5z"/>
+  <path fill="#a5b8b2" d="M15 43h66v3H15z"/>
+  <path fill="#647b83" d="M19 38h5v13h-5zm53 0h5v13h-5z"/>
+  <path fill="#91a7ab" d="M20 39h2v10h-2zm53 0h2v10h-2z"/>
+  <path fill="#303c30" d="M25 40h5v2h2v6h-8v-6h1zm40 0h5v2h2v6h-8v-6h1z"/>
+  <path data-cosmo-hand="" fill="#87977a" d="M26 42h4v2h1v3h-5v-1h-1v-3h1zm40 0h4v1h1v3h-1v1h-5v-3h1z"/>
+</g>
+{% endcall %}
+{% call scene('duel') %}
+<g data-part="dial"><path fill="#303c30" d="M44 34h10v3h5v3h4v5h3v14h-3v5h-5v3H43v-3h-5v-5h-3V45h3v-5h6z"/><path fill="#d18b65" d="M46 35h6v4h-6zm-3 5h14v3h5v16h-4v5H43v-4h-5V46h5z"/><path fill="#f0dfb8" d="M44 43h12v3h4v12h-4v4H44v-4h-4V47h4z"/><path fill="#a18666" d="M49 44h2v3h-2zm-7 7h3v2h-3zm14 0h3v2h-3z"/></g>
+<g data-part="needle"><path fill="#b96855" d="M49 49h2v5h5v2h-7z"/></g>
+{% endcall %}
+{% call scene('sources') %}
+<path fill="#303c30" d="M24 40h32v3h5v25H24z"/><path fill="#c1aa82" d="M26 44h32v22H26z"/><path fill="#f1dfb8" d="M28 40h26v3h4v19H28z"/><path fill="#b6a17b" d="M32 46h19v2H32zm0 5h19v2H32zm0 5h13v2H32z"/>
+<g data-part="hand"><path fill="#303c30" d="M58 31h10v3h4v10h-3v4h-4l-2 2 9 10-4 4-10-12-2-2v-4h-3V35h5z"/><path fill="#88b8c2" d="M59 35h8v3h3v6h-3v3h-8v-3h-3v-6h3z"/><path fill="#d7e0c3" d="M59 38h5v2h-5z"/><path fill="#bd855e" d="M64 50l7 10-3 2-8-10z"/></g>
+{% endcall %}
+{% call scene('appearance') %}
+<path fill="#303c30" d="M70 22h4v5h13v30h-5v15h-4V58h-9l-3 14h-4l4-16h-5V28h9z"/>
+<path fill="#b77e58" d="M71 24h2v5h11v25h-5l2 15h-2l-3-15h-7l-4 15h-2l5-16h-4V30h7z"/>
+<path fill="#e8d6a9" d="M66 31h18v20H66z"/>
+<path fill="#94b7b0" d="M67 32h16v17H67z"/>
+<path fill="#c2d0b1" d="M67 38h4v-2h5v-2h7v2h-7v2h-5v2h-4z"/>
+<path fill="#e8b66d" d="M78 34h3v3h-3z"/>
+<g data-part="paint">
+  <path fill="#719783" d="M67 45h4v-4h3v-3h3v5h4v-3h2v9H67z"/>
+  <path fill="#517c6a" d="M67 47h5v-2h4v2h7v2H67z"/>
+  <path fill="#d4ae77" d="M76 45h3v4h-3z"/>
+</g>
+<path fill="#303c30" d="M24 50h10v2h3v5h-3v3H22v-2h-3v-5h5z"/>
+<path fill="#b77e58" d="M24 52h9v2h2v3h-4v2h-8v-2h-2v-3h3z"/>
+<path fill="#c77d65" d="M24 53h3v3h-3z"/><path fill="#759eaf" d="M29 54h3v3h-3z"/>
+<g data-part="hand">
+<path fill="#303c30" d="M60 46l14-10 3 1 4-2 2 3-4 3-3-1-14 11-4 1z"/>
+<path fill="#c48b5e" d="M61 46l13-9 2 2-14 10z"/>
+<path fill="#759eaf" d="M75 37l4-1 2 2-4 2z"/>
+<path fill="#d5aa77" d="M58 46h4v4h-4z"/>
+</g>
+{% endcall %}
+{% call scene('career') %}
+<path fill="#303c30" d="M40 35h15v3h5v5h12v3h3v19H22V46h3v-3h12v-5h3z"/><path fill="#94634f" d="M25 46h47v16H25zm15-7h14v5h-3v-3h-8v3h-3z"/><path fill="#bf875c" d="M25 46h47v7H25z"/><path fill="#edc681" d="M45 51h7v5h-7z"/>
+<g data-part="glint"><path fill="#f0cc83" d="M72 33h2v4h4v2h-4v4h-2v-4h-4v-2h4z"/></g>
+{% endcall %}
+{% call scene('cards') %}
+<path fill="#303c30" d="M32 39h29v3h5v25H32z"/><path fill="#789bb2" d="M34 41h28v23H34z"/>
+<g data-part="page"><path fill="#303c30" d="M28 37h30v3h4v24H28z"/><path fill="#e9d8af" d="M30 39h28v22H30z"/><path fill="#ac9975" d="M35 44h18v2H35zm0 5h13v2H35zm0 5h17v2H35z"/></g>
+{% endcall %}
+{% call scene('review') %}
+<path fill="#303c30" d="M26 38h39v3h4v24H26z"/><path fill="#e9d8af" d="M29 41h35v21H29z"/><path fill="#a89673" d="M33 46h15v2H33zm0 5h12v2H33zm0 5h9v2H33z"/>
+<g data-part="mark"><path fill="#638e71" d="M49 51h3v3h3v-3h3v-4h3v5h-3v3h-3v3h-4v-3h-2z"/></g>
+{% endcall %}
+{% call scene('quiz') %}
+<path fill="#303c30" d="M33 33h29v4h4v32H29V37h4z"/><path fill="#e9d8af" d="M34 36h26v4h3v26H32V40h2z"/><path fill="#ae9976" d="M36 42h20v2H36zm0 6h4v4h-4zm7 1h14v2H43zm-7 7h4v4h-4zm7 1h14v2H43z"/>
+<g data-part="hand"><path fill="#303c30" d="M54 57l17-17 4 4-17 17-6 2z"/><path fill="#dca95e" d="M55 57l16-15 2 2-16 16-4 1z"/></g>
+{% endcall %}
+{% call scene('notes') %}
+<path fill="#303c30" d="M26 36h34v2h5v29h-4v2H26z"/>
+<path fill="#805d50" d="M28 39h33v27H28z"/>
+<path fill="#d2bb92" d="M30 39h31v25h-3v2H30z"/>
+<g data-part="page">
+  <path fill="#f2e3bf" d="M30 38h28v2h3v22h-3v2H30z"/>
+  <path fill="#b87862" d="M33 39h2v24h-2z"/>
+  <path fill="#b8a47e" d="M38 44h19v1H38zm0 5h19v1H38zm0 5h19v1H38zm0 5h13v1H38z"/>
+  <path fill="#758f80" d="M39 42h10v1H39zm0 5h6v1h-6z"/>
+  <path fill="#d5bd90" d="M56 39h4v4h-4z"/>
+</g>
+<path fill="#303c30" d="M25 41h5v2h3v2h-3v-1h-5zm0 7h5v2h3v2h-3v-1h-5zm0 7h5v2h3v2h-3v-1h-5z"/>
+<path fill="#c5a77f" d="M26 42h4v1h-4zm0 7h4v1h-4zm0 7h4v1h-4z"/>
+<g data-part="hand">
+  <path fill="#303c30" d="M47 57l17-19 4-1 4 4-2 4-18 17-6 1z"/>
+  <path fill="#d6a15c" d="M49 57l16-18 3 2-17 19-4 2z"/>
+  <path fill="#bc705b" d="M64 40l2-2 4 3-2 3z"/>
+  <path fill="#f0d7a3" d="M49 57l3 3-4 2z"/>
+  <path fill="#303c30" d="M63 46h5v2h4v5h-3v3h-6v-2h-3v-5h3z"/>
+  <path fill="#d5aa77" d="M64 48h4v2h2v3h-3v2h-4v-2h-2v-3h3z"/>
+</g>
+{% endcall %}
+{% call scene('profile') %}
+<path fill="#303c30" d="M24 38h43v3h5v23H24z"/><path fill="#88ada9" d="M27 41h41v20H27z"/><path fill="#d6d4ad" d="M30 44h13v14H30z"/><path fill="#658578" d="M34 46h5v5h-5zm-2 7h9v4h-9zm15-7h16v2H47zm0 5h13v2H47zm0 5h9v2H47z"/>
+<g data-part="glint"><path fill="#e8c47c" d="M70 33h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></g>
+{% endcall %}
+{% call scene('settings') %}
+<g data-part="dial"><path fill="#303c30" d="M44 32h10v5h5v4h6v6h4v10h-5v5h-5v6H44v-5h-6v-5h-5V46h5v-6h6z"/><path fill="#91a9bd" d="M46 35h6v5h6v4h5v5h3v6h-5v5h-5v5h-9v-5h-7V55h-4v-7h5v-6h5z"/><path fill="#465a65" d="M44 46h12v3h3v8h-4v3h-10v-4h-3v-7h2z"/></g>
+{% endcall %}
+{% call scene('correct') %}
+<g data-part="mark"><path fill="#303c30" d="M23 49h7v5h5v4h5v-5h5v-6h5v-5h6v-5h7v8h-4v5h-5v6h-5v6h-6v5H32v-5h-5v-5h-4z"/><path fill="#8bb981" d="M26 51h3v5h5v4h7v-5h5v-6h5v-5h6v-4h3v4h-4v6h-5v5h-5v6h-5v4h-7v-4h-5v-5h-3z"/></g>
+{% endcall %}
+{% call scene('share') %}
+<path fill="#303c30" d="M23 39h41v3h5v25H23z"/><path fill="#e5cda1" d="M26 42h40v22H26z"/><path fill="#789d91" d="M29 56h5v-6h6v4h5v-5h6v9H29z"/><path fill="#d5a462" d="M49 45h4v4h-4z"/>
+<g data-part="hand"><path fill="#303c30" d="M61 34h13v-4l9 8-9 8v-4H61z"/><path fill="#c67e91" d="M63 36h13v-3l5 5-5 5v-3H63z"/></g>
+{% endcall %}
+
+{% call scene('paths') %}
+<path fill="#303c30" d="M43 32h10v9h10v7h9v12h-9v-7H52v13H42V53H31v7h-9V48h10v-7h11z"/>
+<path fill="#7fa493" d="M46 35h4v11h10v5H49v12h-4V51H34v5h-9v-5h10v-7h11z"/>
+<g data-part="mark"><path fill="#ddba78" d="M42 30h12v9H42zm-21 17h12v9H21zm40 0h12v9H61z"/><path fill="#617a70" d="M45 32h6v5h-6z"/></g>
+{% endcall %}
+{% call scene('library') %}
+<path fill="#303c30" d="M20 35h52v33H20z"/><path fill="#a87556" d="M22 37h48v28H22z"/>
+<path fill="#344c50" d="M25 40h42v22H25z"/><path fill="#c69a66" d="M24 50h44v3H24z"/>
+<path fill="#bd7868" d="M27 41h5v9h-5zm17 1h5v8h-5zm14 12h5v7h-5z"/>
+<path fill="#91ab8c" d="M34 42h5v8h-5zm-7 12h5v7h-5zm20 0h5v7h-5z"/>
+<g data-part="page"><path fill="#303c30" d="M38 52h9l3 10H40z"/><path fill="#d2a475" d="M40 53h5l3 8h-7z"/></g>
+{% endcall %}
+{% call scene('exam') %}
+<path fill="#303c30" d="M30 33h34v3h4v32H27V36h3z"/><path fill="#ead9b0" d="M30 36h34v29H30z"/>
+<path fill="#a38f70" d="M35 41h24v2H35zm0 6h4v4h-4zm7 1h16v2H42zm-7 7h4v4h-4zm7 1h16v2H42z"/>
+<g data-part="mark"><path fill="#679275" d="M35 47h2v2h2v-3h2v4h-2v2h-3v-2h-1z"/></g>
+{% endcall %}
+{% call scene('memory') %}
+<path fill="#303c30" d="M26 41h34v26H26z"/><path fill="#719798" d="M29 43h28v21H29z"/>
+<g data-part="page"><path fill="#303c30" d="M35 35h31v27H35z"/><path fill="#dfc99e" d="M37 37h27v23H37z"/><path fill="#b38363" d="M47 41h8v3h3v7h-4v3h-5v-3h-3v-6h1z"/></g>
+{% endcall %}
+{% call scene('teach') %}
+<path fill="#303c30" d="M20 34h39v24H20z"/><path fill="#628675" d="M23 37h33v18H23z"/>
+<path fill="#d8d2a5" d="M27 42h14v2H27zm0 5h20v2H27z"/>
+<g data-part="hand"><path fill="#303c30" d="M52 56l17-19 3 3-17 19z"/><path fill="#d6a86e" d="M53 56l16-17 2 2-16 17z"/></g>
+{% endcall %}
+{% call scene('search') %}
+<path fill="#303c30" d="M24 39h35v27H24z"/><path fill="#e1ceaa" d="M27 42h29v21H27z"/>
+<path fill="#aa9677" d="M31 46h20v2H31zm0 5h15v2H31zm0 5h19v2H31z"/>
+<g data-part="hand"><path fill="#303c30" d="M53 29h10v3h4v10h-4v4h-4l10 12-4 4-12-13v-4h-4V33h4z"/><path fill="#8bbcc6" d="M54 33h8v2h3v6h-3v3h-8v-3h-3v-6h3z"/><path fill="#d2e0c3" d="M54 35h5v2h-5z"/><path fill="#bd855e" d="M61 49l7 10-3 2-8-10z"/></g>
+{% endcall %}
+{% call scene('tasks') %}
+<path fill="#303c30" d="M29 36h10v-3h12v3h10v2h4v29H26V39h3z"/>
+<path fill="#a46d54" d="M29 39h33v25H29z"/>
+<path fill="#f0dfb8" d="M31 39h29v22H31z"/>
+<path fill="#60796e" d="M39 35h12v5H39z"/>
+<path fill="#a7b6a0" d="M41 35h8v2h-8z"/>
+<path fill="#b6a17b" d="M40 44h17v1H40zm0 7h17v1H40zm0 7h14v1H40z"/>
+<path fill="#a18e6d" d="M32 42h6v6h-6zm0 7h6v6h-6zm0 7h6v5h-6z"/>
+<path fill="#f0dfb8" d="M33 43h4v4h-4zm0 7h4v4h-4zm0 7h4v3h-4z"/>
+<g data-part="mark"><path fill="#59846a" d="M33 44h1v2h2v-3h2v3h-2v2h-2v-1h-1zm0 7h1v2h2v-3h2v3h-2v2h-2v-1h-1z"/></g>
+<g data-part="pen">
+  <path fill="#303c30" d="M49 52l17-17 4 1 2 4-18 17-7 2z"/>
+  <path fill="#d5a35f" d="M51 52l15-15 3 3-16 15-5 3z"/>
+  <path fill="#b96c57" d="M65 38l2-2 4 3-2 3z"/>
+  <path fill="#f2d9a7" d="M51 52l3 3-5 3z"/>
+  <path fill="#303c30" d="M63 45h5v2h4v6h-3v3h-6v-2h-3v-6h3z"/>
+  <path fill="#d5aa77" d="M64 47h4v2h2v3h-3v2h-4v-2h-2v-3h3z"/>
+</g>
+{% endcall %}
+{% call scene('save') %}
+<path fill="#303c30" d="M28 34h31l6 6v27H26V34z"/><path fill="#789c8d" d="M29 37h29l4 4v23H29z"/>
+<path fill="#435b60" d="M35 36h19v12H35z"/><path fill="#d4c397" d="M38 37h13v8H38zM34 52h23v10H34z"/>
+<g data-part="glint"><path fill="#eac887" d="M65 32h2v4h4v2h-4v4h-2v-4h-4v-2h4z"/></g>
+{% endcall %}
+{% call scene('incorrect') %}
+<path fill="#303c30" d="M32 36h25v3h6v6h4v13h-5v6h-5v4H34v-4h-6v-6h-3V45h4v-6h3z"/>
+<path fill="#d29a7d" d="M34 39h22v3h5v5h3v10h-5v5h-5v3H36v-4h-5v-5h-3v-9h4v-5h2z"/>
+<g data-part="mark"><path fill="#77564e" d="M37 45h4v3h4v4h4v-4h4v-3h4v5h-4v4h-4v3h4v4h-5v-4h-4v4h-5v-4h4v-4h-4v-4h-2z"/></g>
+{% endcall %}

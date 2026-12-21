@@ -1,0 +1,44 @@
+/* Home prioritizes the next study action and the companion. */
+#home:not(.hidden){display:flex;flex-direction:column;gap:16px}
+#home>.hero{order:0}
+#home>.daily-mission{order:1}
+#home>.knowledge-panel{order:2}
+#home>.start-hub{order:3;margin:0}
+#home>.hunger-widget{order:4;margin:0}
+#home>.daily-panel{order:5}
+#home>.section-head,#home>.pet-progress,#home>.stats,#home>.home-upcoming{order:6}
+#home .hero{min-height:290px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+#home .hero-copy{padding:clamp(20px,3vw,42px)}
+#home .hero h1{font-size:clamp(32px,3.8vw,60px)}
+#home .hero-art{padding:12px}
+#home .recommendation:not(:empty){border-radius:8px;margin:12px 0;align-items:flex-start;flex-direction:column}
+#home .recommendation .primary{min-height:44px}
+.daily-mission{display:flex;align-items:center;justify-content:space-between;gap:16px;border-left:5px solid var(--orange);padding:20px}
+.daily-mission h2,.knowledge-panel h2{margin:5px 0}
+.daily-mission .primary{flex-shrink:0}
+.knowledge-panel{padding:20px}
+.mastery-card{width:100%;text-align:left;min-height:86px;transition:transform .15s,border-color .15s}
+.mastery-card:hover{border-color:var(--screen-edge);transform:translateY(-2px)}
+.mastery-card small{color:var(--muted)}
+.mastery-card .mastery-ring{width:54px;height:54px}
+.mastery-card .mastery-ring b{width:42px;height:42px}
+.map-more{grid-column:1/-1;justify-self:start}
+.evolution-art{display:grid;place-items:center;min-height:160px;background:radial-gradient(ellipse at center,#a7c8aa,#526c67);border-radius:8px;margin:12px 0}
+.evolution-art img{width:150px;image-rendering:pixelated}
+.daily-mission{background:linear-gradient(110deg,var(--paper),var(--screen))}
+.experience-dialog{width:min(480px,92vw);max-height:90vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:var(--panel-shadow)}
+.experience-dialog::backdrop{background:#202b36a0}
+.welcome-options{display:grid;gap:9px;margin:18px 0}
+.welcome-options button{padding:14px;text-align:left;background:var(--screen);border:1px solid var(--line);border-radius:6px;min-height:46px}
+#cosmo-share-preview{display:block;width:min(100%,260px);height:auto;margin:12px auto;border-radius:10px}
+.evolution-flash{animation:evolution-in .4s ease-out}
+@keyframes evolution-in{from{transform:scale(.92);opacity:.5}to{transform:scale(1);opacity:1}}
+.challenge-link{overflow-wrap:anywhere;display:block;margin:10px 0}
+@media(max-width:720px){
+  #home .hero{grid-template-columns:1fr}
+  #home .hero-art{border-left:0;border-top:1px solid var(--line)}
+  #home .hero-art .room-scene{max-height:240px}
+  .daily-mission{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.mastery-card,.evolution-flash{transition:none;animation:none}.mastery-card:hover{transform:none}}
+.animations-paused .evolution-flash{animation:none}

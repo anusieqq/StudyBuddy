@@ -1,0 +1,55 @@
+{# Topic illustrations for paths without an AI image. #}
+<svg class="game-art-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+{% macro topic(name, sky, ridge, ground) -%}
+<symbol id="topic-{{ name }}" viewBox="0 0 160 96" shape-rendering="crispEdges">
+<path fill="{{ sky }}" d="M0 0h160v96H0z"/>
+<path fill="#d9c58f" d="M15 13h3v3h-3zm29 10h2v2h-2zm76-12h4v4h-4zm22 17h3v3h-3z"/>
+<path fill="{{ ridge }}" d="M0 53h12v-6h14v-7h14v-6h12v5h15v-9h13v-6h12v8h14v7h16v6h14v-5h12v-5h12v25H0z"/>
+<path fill="{{ ground }}" d="M0 66h18v-5h20v-4h84v4h20v5h18v30H0z"/>
+<path fill="#354d50" d="M0 78h17v-3h22v5h23v-3h36v4h29v-5h18v-3h15v23H0z"/>
+<path fill="#60796a" d="M0 87h12v-4h20v5h19v3h52v-3h22v-5h19v-3h16v16H0z"/>
+{{ caller() }}
+<path fill="#9caf84" d="M7 79h2v5H7zm4 2h3v3h-3zm26 9h3v3h-3zm99-8h2v5h-2zm5 3h3v3h-3z"/>
+</symbol>
+{%- endmacro %}
+{% call topic('botany','#344d64','#506c7a','#547869') %}
+<path fill="#263e43" d="M41 69h78v5H41zM48 54h64v16H48z"/>
+<path fill="#a16f55" d="M51 58h58v10H51z"/><path fill="#d4aa70" d="M46 54h68v5H46z"/>
+<path fill="#294840" d="M77 26h6v31h-6zM55 32h12v4h8v8h5v9h-8v-6H61v-5h-6zm26 12h5v-9h9v-6h13v9h-5v7H91v7H81z"/>
+<path fill="#75a87d" d="M78 26h4v30h-4zM57 33h9v4h7v7h-9v-4h-7zm28 7h5v-6h8v-4h8v6h-5v6H89v6h-4z"/>
+<path fill="#b3c58a" d="M61 35h5v3h-5zm29 1h7v-3h6v3h-7v3h-6zM76 22h7v7h-7z"/>
+<path fill="#dcaa70" d="M54 62h8v2h-8zm15 0h8v2h-8zm16 0h8v2h-8zm15 0h6v2h-6z"/>
+{% endcall %}
+{% call topic('math','#394966','#596987','#557777') %}
+<path fill="#283f51" d="M39 31h82v43H39z"/><path fill="#d2b582" d="M41 29h78v42H41z"/>
+<path fill="#456477" d="M45 33h70v34H45z"/><path fill="#678696" d="M50 40h60v1H50zm0 8h60v1H50zm0 8h60v1H50zm8-20h1v28h-1zm12 0h1v28h-1zm12 0h1v28h-1zm12 0h1v28h-1zm12 0h1v28h-1z"/>
+<path fill="#e1bd7b" d="M51 36h2v26h58v2H51zM55 56h6v-4h7v-6h7v-5h7v-4h9v3h-8v4h-7v5h-7v6h-7v4h-7z"/>
+<path fill="#ba7b68" d="M66 70h28v4H66z"/>
+{% endcall %}
+{% call topic('history','#41516b','#68768c','#607b72') %}
+<path fill="#293d4d" d="M36 42h17v-8h12v7h30v-7h12v8h17v31H36z"/>
+<path fill="#b89975" d="M39 44h16v-8h8v10h34V36h8v8h16v26H39z"/>
+<path fill="#d7b889" d="M39 44h4v-5h4v5h5v-5h4v7h-17zm63 0h4v-5h4v5h5v-5h5v7h-18zM54 34h10v4H54zm42 0h10v4H96z"/>
+<path fill="#665657" d="M71 55h5v-4h8v4h5v15H71zM45 49h4v9h-4zm62 0h4v9h-4z"/>
+<path fill="#d9ad74" d="M73 27h3v24h-3z"/><path fill="#c77d65" d="M76 27h16v4h-4v4H76z"/>
+{% endcall %}
+{% call topic('computing','#303f5b','#505d7d','#496e70') %}
+<path fill="#293c4b" d="M38 31h84v43H38z"/><path fill="#668c83" d="M41 33h78v37H41z"/>
+<path fill="#a7be92" d="M45 39h21v2H45zm0 8h16v2H45zm0 12h22v2H45zm49-20h20v2H94zm6 8h14v2h-14zm-6 12h20v2H94z"/>
+<path fill="#324c56" d="M66 36h30v32H66z"/><path fill="#d7b67a" d="M70 39h22v25H70z"/><path fill="#667d89" d="M73 42h16v19H73z"/>
+<path fill="#a8c9bd" d="M76 46h10v2H76zm0 5h7v2h-7zm0 5h10v2H76z"/>
+{% endcall %}
+{% call topic('science','#303957','#555778','#4e7077') %}
+<path fill="#9e8bc5" d="M68 19h23v4h7v6h5v15h-5v7h-7v4H68v-4h-7v-7h-4V29h4v-6h7z"/>
+<path fill="#c6a9da" d="M68 24h21v4H70v5h-7v8h-4V29h4v-4h5z"/>
+<path fill="#dcb477" d="M42 43h8v-4h12v4H51v4h-7v3h15v-3h11v-4h13v-4h13v-4h12v-4h-8v-3h10v3h5v5h-8v4H96v4H82v4H68v4H55v3H43v-4h-5v-5h4z"/>
+<path fill="#344b57" d="M55 61h49v4H55z"/><path fill="#c69b6b" d="M64 65h31v5H64z"/>
+{% endcall %}
+{% call topic('language','#404b68','#66748a','#5c7972') %}
+<path fill="#304452" d="M37 39h13v-4h15v3h15v4h4v-4h15v-3h15v4h10v30h-14v-2H97v2H84v4h-6v-4H63v-2H48v2H37z"/>
+<path fill="#b47e62" d="M40 42h12v-4h13v3h13v4h7v-4h14v-3h13v4h9v23h-12v-2H98v2H85v4h-7v-4H64v-2H50v2H40z"/>
+<path fill="#efdbab" d="M44 40h11v-3h11v3h11v4h3v18h-4v-3H63v-2H51v2h-7zm39 4h4v-4h13v-3h11v3h6v19h-7v-2H98v2H87v3h-4z"/>
+<path fill="#af9b77" d="M49 44h15v2H49zm0 5h19v2H49zm40-4h19v2H89zm0 5h19v2H89z"/>
+{% endcall %}
+</defs></svg>

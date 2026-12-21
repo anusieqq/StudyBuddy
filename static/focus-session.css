@@ -1,0 +1,34 @@
+
+/* The main study action, short sessions and topic islands. */
+#home .focus-entry{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:12px 0}
+#home .focus-entry .primary{margin:0;min-height:48px;padding:12px 22px;font-size:16px}
+.focus-entry small{color:var(--muted)}
+#home .hero h1{margin-bottom:8px}
+#home .hero-copy{padding-block:clamp(16px,2.4vw,32px)}
+#home .recommendation .link{min-height:36px}
+.focus-dialog{width:min(560px,94vw);max-height:90vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,32px);box-shadow:var(--panel-shadow)}
+.focus-dialog::backdrop{background:#202b36a0}
+.focus-top{display:flex;justify-content:space-between;align-items:center}
+.focus-dialog h2{margin:6px 0 14px}
+#focus-progress,.knowledge-world progress{width:100%;height:10px;accent-color:var(--screen-edge)}
+#focus-content{display:grid;gap:12px}
+#focus-content h3,#focus-content p{margin:0;line-height:1.55}
+#focus-content .primary,#focus-content .duel-option,#focus-content .link{justify-self:start}
+#focus-content textarea{width:100%;margin-top:7px}
+.focus-answer,.material-source{padding:10px 12px;background:var(--screen);border-radius:6px}
+.material-source{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0;font-size:12px;color:var(--muted)}
+#knowledge-map{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.knowledge-world{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);min-width:0}
+.knowledge-world .world-map-art{width:100%;height:auto;aspect-ratio:5/3}
+.knowledge-world.is-unexplored .world-map-art{filter:saturate(.6)}
+.knowledge-world-body{padding:12px;display:grid;gap:6px}
+.knowledge-world-body strong{overflow-wrap:anywhere;font-size:17px}
+.knowledge-world-body small{color:var(--muted)}
+.world-rewards{display:flex;flex-wrap:wrap;gap:5px}
+.world-chest{font-size:11px;padding:5px 7px;border:1px solid var(--screen-edge);border-radius:5px;background:var(--screen)}
+.world-chest:disabled{opacity:.65}
+.knowledge-world-body>.link{justify-self:start}
+.guide-steps{display:grid;gap:10px;margin:16px 0}
+.guide-step{border-left:3px solid var(--screen-edge);padding:4px 10px}
+.guide-step p{margin:4px 0}
+@media(max-width:720px){#home .focus-entry{gap:7px}#home .focus-entry small{width:100%}}

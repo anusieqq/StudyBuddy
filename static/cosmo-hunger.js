@@ -42,6 +42,7 @@
   function render() {
     if (!state?.hunger) return;
     const count = Math.max(0,Math.min(3,state.hunger.segments));
+    pet.dataset.hungerLevel = String(count);
     for (const widget of document.querySelectorAll('[data-hunger]')) {
       widget.querySelector('[data-hunger-count]').textContent = count + ' / 3';
       const mood = widget.querySelector('[data-hunger-mood]');

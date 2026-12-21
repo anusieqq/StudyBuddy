@@ -1,4 +1,6 @@
+{% from 'game-illustration.html' import world %}
 <section class="course-studio" id="course-studio">
+  <div class="world-banner">{{ world('library') }}<div><div class="hero-label">Visual learning</div><h2>Explore the knowledge map</h2><p class="muted">Each lesson is a checkpoint. Complete its quiz to advance your progress.</p></div></div>
   <div class="course-heading">
     <div><div class="hero-label">Visual learning</div><h2>Learning paths</h2>
       <p class="muted">Build a topic tree, study each lesson and track your mastery.</p></div>
@@ -12,6 +14,7 @@
         <label>Level<select name="level"><option value="Basic">Basic</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label>
       </div>
       <label>Scope (optional)<textarea name="scope" rows="2" maxlength="1200" placeholder="Which concepts should the path cover?"></textarea></label>
+      <label>Study notes (optional)<textarea name="notes" rows="5" maxlength="30000" placeholder="Paste notes to turn them into lessons and quizzes"></textarea></label>
       <label>Source links (optional)<textarea name="links" rows="2" placeholder="One public link per line"></textarea></label>
       <small>Up to five links. Without AI, the path uses source excerpts or a labelled demo outline.</small>
       <button class="primary" type="submit">Generate learning path</button>

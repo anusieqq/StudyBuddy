@@ -618,7 +618,9 @@ function displayCards(deck) {
   };
   const group = el('button','Group practice','link'); group.type = 'button';
   group.onclick = () => window.openGroupPractice?.(deck);
-  tools.append(edit,share,rating,group);
+  const challenge = el('button','Challenge a friend','link'); challenge.type = 'button';
+  challenge.onclick = () => window.shareChallenge?.(deck);
+  tools.append(edit,share,rating,group,challenge);
   if (deck.shared_rating) tools.append(el('small','Shared rating · ' + deck.shared_rating + ' / 5'));
   cards.append(tools);
   const history = el('div',undefined,'group-history'); cards.append(history);

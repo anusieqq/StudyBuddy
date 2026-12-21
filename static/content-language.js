@@ -1,5 +1,11 @@
 // Translate displayed study content while retaining the original values for editing and grading.
 (() => {
+  window.materialLabel = card => {
+    const origin = card.origin || 'Saved flashcard';
+    const mode = card.generation_mode;
+    return tr(origin) + (mode === 'ai' ? ' · ' + tr('AI-assisted material') :
+      mode === 'offline' ? ' · ' + tr('Offline generation') : '');
+  };
   const originals = new WeakMap(), cache = new Map(), pending = new Map();
   let timer = null, running = false;
   function apply(node) {
