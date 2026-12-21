@@ -82,7 +82,34 @@ try {
     const shot = await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     await writeFile(path.join(output,name + '.png'), Buffer.from(shot.data,'base64'));
   }
-  if (process.argv.includes('--features-only')) {
+  if (process.argv.includes('--hunger-only')) {
+    const frames = path.join(temp,'hunger-frames'); await mkdir(frames);
+    await evaluate(`(() => {
+      window.scrollTo({top:0,behavior:'instant'});
+      const pet = document.querySelector('#cosmo-pet');
+      pet.classList.remove('is-waving','is-happy','is-curious');
+      for (const cls of [...pet.classList]) if (cls.startsWith('is-idle-')) pet.classList.remove(cls);
+      setInterval(() => document.dispatchEvent(new Event('keydown')),500);
+    })()`);
+    const scene = await evaluate("(() => { const r=document.querySelector('#home-scene').getBoundingClientRect(); return {x:Math.round(r.left+scrollX),y:Math.round(r.top+scrollY),width:Math.round(r.width),height:Math.round(r.height),scale:1}; })()");
+    const timing = [], levels = [], started = Date.now();
+    for (let level = 0; level <= 3; level++) {
+      await evaluate(`state.hunger.segments=${level}; document.dispatchEvent(new CustomEvent('workspace-state'))`);
+      const end = started + (level + 1) * 3200;
+      while (Date.now() < end) {
+        timing.push(Date.now() - started); levels.push(level);
+        const shot = await command('Page.captureScreenshot',{format:'png',clip:scene,captureBeyondViewport:false});
+        await writeFile(path.join(frames,String(timing.length).padStart(3,'0')+'.png'),Buffer.from(shot.data,'base64'));
+        await sleep(140);
+      }
+    }
+    await writeFile(path.join(frames,'timing.json'),JSON.stringify(timing));
+    await writeFile(path.join(frames,'levels.json'),JSON.stringify(levels));
+    const gif = spawn(python,['scripts/assemble_hunger_gif.py',frames,path.join(output,'cosmo-study-hunger.gif')],
+      {cwd:root,env,windowsHide:true,stdio:'inherit'});
+    if (await new Promise(resolve => gif.on('exit',resolve)) !== 0) throw new Error('Hunger preview failed.');
+    console.log('Saved Cosmo hunger preview to ' + output);
+  } else if (process.argv.includes('--features-only')) {
     const frames = path.join(temp,'focus-frames'); await mkdir(frames);
     async function focusFrame(index) {
       await sleep(600);

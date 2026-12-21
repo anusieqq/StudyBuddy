@@ -46,6 +46,12 @@ This staged preview shows Cosmo waving, celebrating, scratching her head, lookin
 
 <img src="docs/screenshots/cosmo-study-tip.gif" width="442" alt="Animated preview of Cosmo's reactions and idle movements">
 
+### Daily study hunger
+
+Each completed study activity fills one segment, up to three per day. Cosmo's expression changes as the meter fills and hearts appear when it is full. This preview stages the four daily levels in the interface.
+
+<img src="docs/screenshots/cosmo-study-hunger.gif" width="457" alt="Cosmo changes from a sad expression to a delighted expression as the daily study meter fills">
+
 ### Guided study walkthrough
 
 The preview shows a recall card, its revealed answer and the self-rating step.
