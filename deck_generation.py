@@ -97,7 +97,7 @@ def register_deck_generation(app, db, rows, ai_available, generate_text, read_oc
             return jsonify(error="Add more text to create cards."), 400
         if request.path.endswith('/preview'):
             return jsonify(topic=topic, origin=origin, difficulty=difficulty, cards=cards, mode=mode)
-        cur = db().execute("INSERT INTO decks(topic,origin,difficulty,cards) VALUES(?,?,?,?)", (topic, origin, difficulty, json.dumps(cards)))
+        cur = db().execute("INSERT INTO decks(topic,origin,difficulty,cards,generation_mode) VALUES(?,?,?,?,?)", (topic, origin, difficulty, json.dumps(cards), mode))
         db().execute("INSERT INTO activity(kind,topic) VALUES('deck',?)", (topic,))
         db().commit()
         return jsonify(id=cur.lastrowid, topic=topic, origin=origin, difficulty=difficulty, cards=cards)

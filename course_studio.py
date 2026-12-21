@@ -273,6 +273,10 @@ def register_course_studio(app, db, rows, generate_text, ai_available, fetch, pa
         if not topic or level not in LEVELS or language not in ('en','pl') or not isinstance(links,list) or len(links) > 5:
             return jsonify(error='Enter a topic, level and up to five links.'), 400
         excerpts, sources = [], []
+        notes = str(data.get('notes') or '').strip()[:30000]
+        if notes:
+            label = 'Notatki' if language == 'pl' else 'Study notes'
+            excerpts.append((label,notes))
         for url in dict.fromkeys(str(link).strip() for link in links if str(link).strip()):
             parsed = urlparse(url)
             if parsed.scheme not in ('http','https') or not parsed.netloc:

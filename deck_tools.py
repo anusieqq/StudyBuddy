@@ -31,8 +31,9 @@ def register_deck_tools(app, db, rows):
         except ValueError as exc:
             return jsonify(error=str(exc)), 400
         origin = data.get('origin') if data.get('origin') in ('Lecture material','Topic overview','General knowledge','Course material') else 'Topic overview'
-        ident = db().execute('INSERT INTO decks(topic,origin,difficulty,cards) VALUES(?,?,?,?)',
-                             (topic,origin,difficulty,json.dumps(cards,ensure_ascii=False))).lastrowid
+        mode = data.get('mode') if data.get('mode') in ('ai','offline') else 'unknown'
+        ident = db().execute('INSERT INTO decks(topic,origin,difficulty,cards,generation_mode) VALUES(?,?,?,?,?)',
+                             (topic,origin,difficulty,json.dumps(cards,ensure_ascii=False),mode)).lastrowid
         db().execute("INSERT INTO activity(kind,topic) VALUES('deck',?)", (topic,))
         db().commit()
         return jsonify(id=ident,topic=topic,origin=origin,difficulty=difficulty,cards=cards)

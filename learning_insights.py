@@ -2,10 +2,70 @@
 import json
 from datetime import date, timedelta
 
-from flask import jsonify
+from flask import jsonify, request
 
 
 def register_insights(app, db, rows):
+    with app.app_context():
+        db().execute('''CREATE TABLE IF NOT EXISTS world_rewards (
+            topic TEXT NOT NULL, threshold INTEGER NOT NULL,
+            claimed TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(topic, threshold))''')
+        db().execute('''CREATE TABLE IF NOT EXISTS focus_sessions (
+            id TEXT PRIMARY KEY, recalled INTEGER NOT NULL, total INTEGER NOT NULL,
+            created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)''')
+        db().commit()
+
+    def learning_worlds():
+        schedule = {(r['deck_id'], r['card_index']): r['stage'] for r in rows('SELECT * FROM card_schedule')}
+        topics = {}
+        for deck in rows('SELECT id,topic,cards FROM decks ORDER BY topic,id'):
+            world = topics.setdefault(deck['topic'], {'topic':deck['topic'],'total':0,'practiced':0})
+            for index, _ in enumerate(json.loads(deck['cards'])):
+                world['total'] += 1
+                world['practiced'] += int(schedule.get((deck['id'],index),0) >= 1)
+        claimed = {(r['topic'],r['threshold']) for r in rows('SELECT topic,threshold FROM world_rewards')}
+        for world in topics.values():
+            total = world['total']
+            thresholds = sorted({1, (total+1)//2, total}) if total else []
+            world['rewards'] = [{'threshold':n,'available':world['practiced'] >= n,
+                                 'claimed':(world['topic'],n) in claimed} for n in thresholds]
+        return list(topics.values())
+
+    @app.get('/api/learning-worlds')
+    def get_learning_worlds():
+        return jsonify(worlds=learning_worlds())
+
+    @app.post('/api/learning-worlds/claim')
+    def claim_world_reward():
+        data = request.get_json(silent=True) or {}
+        topic, threshold = data.get('topic'), data.get('threshold')
+        if not isinstance(topic,str) or type(threshold) is not int:
+            return jsonify(error='Choose a world reward.'), 400
+        world = next((w for w in learning_worlds() if w['topic'] == topic),None)
+        reward = next((r for r in world['rewards'] if r['threshold'] == threshold),None) if world else None
+        if not reward or not reward['available']:
+            return jsonify(error='This reward is not available yet.'), 400
+        inserted = db().execute('INSERT OR IGNORE INTO world_rewards(topic,threshold) VALUES(?,?)',
+                                (topic,threshold)).rowcount
+        if inserted:
+            db().execute('INSERT INTO study_points(amount,reason) VALUES(5,?)',('Knowledge world: ' + topic,))
+        db().commit()
+        return jsonify(earned=5 if inserted else 0)
+
+    @app.post('/api/focus-sessions')
+    def finish_focus_session():
+        data = request.get_json(silent=True) or {}
+        ident, recalled, total = data.get('id'), data.get('recalled'), data.get('total')
+        if (not isinstance(ident,str) or not 1 <= len(ident) <= 100 or
+                type(recalled) is not int or type(total) is not int or
+                not 1 <= total <= 3 or not 0 <= recalled <= total):
+            return jsonify(error='Invalid session summary.'), 400
+        previous = db().execute('SELECT recalled,total FROM focus_sessions WHERE id<>? ORDER BY rowid DESC LIMIT 1',
+                                (ident,)).fetchone()
+        db().execute('INSERT OR IGNORE INTO focus_sessions(id,recalled,total) VALUES(?,?,?)',(ident,recalled,total))
+        db().commit()
+        return jsonify(previous=dict(previous) if previous else None)
+
     @app.get('/api/insights')
     def insights():
         today = date.today()
