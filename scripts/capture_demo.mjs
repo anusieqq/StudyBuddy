@@ -74,7 +74,7 @@ try {
   await command('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
   await command('Page.navigate',{url:base});
   await waitFor(() => evaluate("typeof state !== 'undefined' && !!state?.hunger"), 'workspace');
-  await evaluate("if (document.querySelector('#welcome-dialog').open) document.querySelector('#welcome-skip').click()");
+  await evaluate("if (document.querySelector('#welcome-dialog')?.open) document.querySelector('#welcome-skip')?.click()");
   await mkdir(output,{recursive:true});
   async function capture(name, position = 'window.scrollTo({top:0,behavior:"instant"})') {
     await evaluate(position);
@@ -82,7 +82,96 @@ try {
     const shot = await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     await writeFile(path.join(output,name + '.png'), Buffer.from(shot.data,'base64'));
   }
-  if (process.argv.includes('--hunger-only')) {
+  if (process.argv.includes('--readme')) {
+    const navigate = async name => {
+      await evaluate("page(" + JSON.stringify(name) + ")");
+      await waitFor(() => evaluate("!document.querySelector('#" + name + "').classList.contains('hidden')"), name);
+    };
+    const scrollTo = async selector => evaluate(
+      "document.querySelector(" + JSON.stringify(selector) + ")?.scrollIntoView({block:'start',behavior:'instant'})");
+    const happy = async () => evaluate(`(() => {
+      if (!document.querySelector('#capture-happy-style')) {
+        const style = document.createElement('style'); style.id = 'capture-happy-style';
+        style.textContent = '#cosmo-pet.is-happy .nv-sit,#cosmo-pet.is-happy .nv-arm-left,#cosmo-pet.is-happy .nv-arm-right {animation:none!important} .cosmo-speech,#notice {display:none!important}';
+        document.head.append(style);
+      }
+      document.querySelector('#cosmo-pet').classList.add('is-happy');
+    })()`);
+    const pageScene = name => "document.dispatchEvent(new CustomEvent('workspace-page',{detail:" + JSON.stringify(name) + "}))";
+    const tabScene = name => "document.dispatchEvent(new CustomEvent('organizer-section',{detail:" + JSON.stringify(name) + "}))";
+    async function sceneShot(file, trigger, delay = 700, position) {
+      if (position) await scrollTo(position);
+      await happy(); await evaluate(trigger); await sleep(delay);
+      if (position) {
+        await sleep(500);
+        const shot = await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+        await writeFile(path.join(output,file + '.png'),Buffer.from(shot.data,'base64'));
+      } else await capture(file);
+      if (!process.argv.includes('--scene-gifs')) return;
+      await happy(); await evaluate(trigger); await sleep(delay + 500);
+      const clip = await evaluate(`(() => {
+        const r = document.querySelector('#cosmo-pet').getBoundingClientRect();
+        return {x:Math.round(r.left+scrollX),y:Math.round(r.top+scrollY),
+          width:Math.round(r.width),height:Math.round(r.height),scale:1};
+      })()`);
+      const frames = path.join(temp,'scene-' + file); await mkdir(frames);
+      const timing = [], started = Date.now();
+      for (let i=0;i<12;i++) {
+        timing.push(Date.now()-started);
+        const shot = await command('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:false});
+        await writeFile(path.join(frames,String(i).padStart(3,'0')+'.png'),Buffer.from(shot.data,'base64'));
+        await sleep(175);
+      }
+      await writeFile(path.join(frames,'timing.json'),JSON.stringify(timing));
+      const gif = spawn(python,['scripts/assemble_demo_gif.py',frames,path.join(output,'cosmo-' + file + '.gif'),'175'],
+        {cwd:root,env,windowsHide:true,stdio:'ignore'});
+      if (await new Promise(resolve => gif.on('exit',resolve)) !== 0) throw new Error('Scene GIF failed: ' + file);
+    }
+    if (!process.argv.includes('--extra-only')) {
+    await happy();
+    await capture('01-cosmo-overview');
+    await navigate('chat');
+    await evaluate("document.querySelector('#chat-form [name=question]').value='What documents do I need for a social scholarship?'; document.querySelector('#chat-form').requestSubmit()");
+    await waitFor(() => evaluate("!!document.querySelector('#messages .bubble a')"), 'campus answer');
+    await sceneShot('02-campus-chat',pageScene('chat'));
+    await evaluate("(async () => { window.openStudySection('library'); const deck=state.decks.find(d=>d.topic.includes('Sorting')) || state.decks[0]; displayCards(await api('decks/' + deck.id)); })()");
+    await capture('03-flashcards', "document.querySelector('#cards').scrollIntoView({block:'start',behavior:'instant'})");
+    await evaluate("(async () => { page('calendar'); const exam=state.events.find(e=>e.type==='exam'); if(exam) await window.openExamPlan(exam); })()");
+    await capture('04-exam-plan');
+    await evaluate("document.querySelector('#close-exam-plan')?.click(); window.startFocusSession()");
+    await waitFor(() => evaluate("!!document.querySelector('#focus-content button')"), 'focus session');
+    await capture('05-guided-study');
+    await evaluate("document.querySelector('#focus-close').click(); page('home')");
+    await capture('06-knowledge-map', "document.querySelector('#knowledge-map').scrollIntoView({block:'center',behavior:'instant'})");
+    await evaluate("(async () => { await api('courses',{topic:'Photosynthesis',level:'Basic',language:'en',demo:true}); })()");
+    await command('Page.navigate',{url:base});
+    await waitFor(() => evaluate("typeof state !== 'undefined' && !!state?.hunger"), 'reloaded workspace');
+    await evaluate("window.openStudySection('paths')");
+    await waitFor(() => evaluate("!!document.querySelector('.course-tile')"), 'learning path');
+    await evaluate("document.querySelector('.course-tile').click()");
+    await waitFor(() => evaluate("!!document.querySelector('.course-lesson')"), 'lesson');
+    await sceneShot('07-learning-paths',"document.querySelector('.course-node').click()",400,'.course-lesson');
+    await navigate('missions'); await sceneShot('08-cosmo-training',pageScene('missions'));
+    await navigate('organizer'); await sceneShot('09-tasks',tabScene('tasks'),400);
+    await evaluate("document.querySelector('#organizer-notes-tab').click()");
+    await sceneShot('10-notes',tabScene('notes'),400);
+    await navigate('calendar'); await sceneShot('11-calendar',pageScene('calendar'));
+    await navigate('room'); await happy(); await capture('12-cosmo-room');
+    await evaluate("document.querySelector('#studio-room').click()");
+    await capture('13-room-customization', "document.querySelector('#cosmetic-shop').scrollIntoView({block:'center',behavior:'instant'})");
+    await navigate('appearance'); await sceneShot('14-appearance',pageScene('appearance'));
+    await navigate('career'); await sceneShot('15-career-studio',pageScene('career'));
+    await navigate('profile'); await sceneShot('16-student-profile',pageScene('profile'));
+    }
+    await navigate('study');
+    await evaluate("window.openStudySection('reviews')");
+    const studyScene = name => "document.dispatchEvent(new CustomEvent('study-section',{detail:" + JSON.stringify(name) + "}))";
+    await sceneShot('17-study-reviews',studyScene('reviews'),400);
+    await evaluate("window.openStudySection('generate')");
+    await sceneShot('18-create-flashcards',studyScene('generate'),400);
+    await navigate('duel'); await sceneShot('19-timed-duel',pageScene('duel'));
+    console.log('Saved README feature screenshots to ' + output);
+  } else if (process.argv.includes('--hunger-only')) {
     const frames = path.join(temp,'hunger-frames'); await mkdir(frames);
     await evaluate(`(() => {
       window.scrollTo({top:0,behavior:'instant'});
