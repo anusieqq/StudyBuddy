@@ -167,7 +167,17 @@ The workflow tests also import a real generated PDF, edit and save its cards, an
 ## Project layout
 
 ~~~text
-app.py              Application setup, shared state and SQLite migrations
+app.py              Flask application factory and module registration
+database.py         SQLite schema, migrations and demo initialization
+workspace_state.py  Dashboard response aggregation
+ai_provider.py      Model adapters and AI settings
+cosmo_routes.py     Cosmo progress and customization
+cosmetic_catalog.py Cosmo customization catalogue
+appearance_routes.py Appearance preferences and background images
+study_routes.py    Reviews, daily tasks and duels
+student_data.py    Student state and active programme
+campus_content.py  Campus page text and event extraction
+demo_data.py       Fictional campus pages
 student_routes.py   Student profile and education
 campus_routes.py    Campus sources and grounded chat
 source_search.py    Bilingual passage ranking

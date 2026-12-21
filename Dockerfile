@@ -10,6 +10,8 @@ COPY course_quizzes.py ./
 COPY study_ideas.py ./
 COPY content_translation.py ./
 COPY study_hunger.py ./
+COPY database.py demo_data.py cosmetic_catalog.py cosmo_routes.py appearance_routes.py study_routes.py ./
+COPY ai_provider.py student_data.py campus_content.py workspace_state.py ./
 COPY templates ./templates
 COPY static ./static
 ENV STUDYBUDDY_DB=/data/studybuddy.sqlite
