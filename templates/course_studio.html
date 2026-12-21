@@ -6,16 +6,17 @@
       <p class="muted">Build a topic tree, study each lesson and track your mastery.</p></div>
     <button class="link" id="course-sample" type="button">Explore sample path</button>
   </div>
-  <details class="course-create" id="course-create" open>
+  <details class="course-create" id="course-create">
     <summary>Create a learning path</summary>
     <form id="course-form" class="stack">
-      <div class="course-fields">
-        <label>Topic<input name="topic" maxlength="160" placeholder="e.g. Photosynthesis" required></label>
-        <label>Level<select name="level"><option value="Basic">Basic</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label>
-      </div>
-      <label>Scope (optional)<textarea name="scope" rows="2" maxlength="1200" placeholder="Which concepts should the path cover?"></textarea></label>
+      <label>Topic<input name="topic" maxlength="160" placeholder="e.g. Photosynthesis" required></label>
       <label>Study notes (optional)<textarea name="notes" rows="5" maxlength="30000" placeholder="Paste notes to turn them into lessons and quizzes"></textarea></label>
-      <label>Source links (optional)<textarea name="links" rows="2" placeholder="One public link per line"></textarea></label>
+      <details class="course-options">
+        <summary>Customize path (optional)</summary>
+        <label>Level<select name="level"><option value="Basic">Basic</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label>
+        <label>Scope (optional)<textarea name="scope" rows="2" maxlength="1200" placeholder="Which concepts should the path cover?"></textarea></label>
+        <label>Source links (optional)<textarea name="links" rows="2" placeholder="One public link per line"></textarea></label>
+      </details>
       <small>Up to five links. Without AI, the path uses source excerpts or a labelled demo outline.</small>
       <button class="primary" type="submit">Generate learning path</button>
     </form>

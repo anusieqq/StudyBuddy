@@ -166,6 +166,8 @@
     progress.value = progress.max;
     status.textContent = tr('Session complete');
     content.replaceChildren(label('h3','Great work!'),rawEl('p',tr('Cards recalled') + ': ' + s.known + ' / ' + s.cards.length));
+    const art = $('#focus-celebration-art').content.cloneNode(true);
+    content.prepend(art);
     const recap = el('div',undefined,'focus-recap');
     const meter = el('progress'); meter.max = s.cards.length; meter.value = s.known;
     meter.setAttribute('aria-label',tr('Cards recalled'));

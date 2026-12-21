@@ -1,7 +1,7 @@
 // The home experience uses recorded study activity for recommendations and rewards.
 (() => {
   let latest = null, worlds = [], missionAction = () => page('missions');
-  const dialog = $('#share-dialog'), welcome = $('#welcome-dialog');
+  const dialog = $('#share-dialog');
   const saved = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };
   const save = (key,value) => { try { localStorage.setItem(key,value); } catch (_) {} };
 
@@ -21,6 +21,12 @@
         el('small',world.practiced + ' / ' + world.total + ' · ' + tr('Cards practiced')));
       const meter = el('progress'); meter.max = 100; meter.value = percent;
       meter.setAttribute('aria-label',tr('World progress')); body.append(meter);
+      const next = world.rewards.find(reward => !reward.claimed);
+      if (next) {
+        const hint = next.available ? tr('Chest ready to claim') :
+          tr('Next chest') + ' · ' + world.practiced + ' / ' + next.threshold;
+        body.append(el('small',hint,'world-next'));
+      }
       const rewards = el('div',undefined,'world-rewards');
       world.rewards.forEach(reward => {
         const label = reward.claimed ? 'Claimed' : reward.available ? 'Claim chest' : 'Locked';
@@ -74,9 +80,6 @@
   $('#daily-mission-start').onclick = () => missionAction();
   document.addEventListener('workspace-state',() => {
     load();
-    if (!saved('studybuddy-welcome-seen') && ['', '#home'].includes(location.hash)) {
-      save('studybuddy-welcome-seen','yes'); welcome.showModal();
-    }
     const level = state?.pet?.level;
     if (level != null) {
       const previous = Number(saved('studybuddy-celebrated-level') || level);
@@ -93,17 +96,6 @@
     }
   });
   document.addEventListener('language-change',() => { if (latest) { renderMap(latest); renderMission(latest); } });
-  const closeWelcome = () => welcome.close();
-  $('#welcome-skip').onclick = closeWelcome;
-  document.querySelectorAll('[data-welcome]').forEach(button => button.onclick = () => {
-    closeWelcome();
-    const action = button.dataset.welcome;
-    if (action === 'focus') window.startFocusSession?.();
-    if (action === 'exam') $('#start-exam').click();
-    if (action === 'cards') window.openStudySection?.('generate');
-    if (action === 'review') window.startReview?.(5);
-    if (action === 'chat') page('chat');
-  });
   $('#close-evolution').onclick = () => $('#evolution-dialog').close();
   $('#evolution-share').onclick = () => { $('#evolution-dialog').close(); openShare(); };
 

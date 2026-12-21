@@ -1,6 +1,8 @@
 // Interface translations. User-authored text and document contents remain unchanged.
 (() => {
   const pl = {
+    'Customize path (optional)':'Dostosuj ścieżkę (opcjonalnie)','Review this lesson':'Powtórz tę lekcję',
+    'Read lesson':'Czytaj lekcję','Take quiz':'Rozwiąż quiz','Review cards':'Powtórz fiszki','Chest ready to claim':'Skrzynia czeka na odebranie','Next chest':'Następna skrzynia',
     'Getting started':'Pierwsze kroki','Your first study session':'Twoja pierwsza sesja nauki',
     'Dismiss guide':'Ukryj przewodnik','Follow these steps to turn your own notes into practice.':'Wykonaj te kroki, aby zamienić własne notatki w ćwiczenia.',
     '1 · Student profile':'1 · Profil studenta','Add your study details':'Uzupełnij dane o studiach',

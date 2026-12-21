@@ -309,18 +309,6 @@
     <div id="exam-plan-view" class="hidden"></div>
     <p id="exam-plan-message" role="status" class="muted"></p>
   </dialog>
-  <dialog id="welcome-dialog" class="experience-dialog">
-    <div class="hero-label">Welcome to StudyBuddy</div><h2>What brings you here?</h2>
-    <p class="muted">Choose a starting point. You can always explore the other tools later.</p>
-    <div class="welcome-options">
-      <button data-welcome="focus">Study now</button>
-      <button data-welcome="exam">Prepare for an exam</button>
-      <button data-welcome="cards">Turn notes into flashcards</button>
-      <button data-welcome="review">Review what I learned</button>
-      <button data-welcome="chat">Find campus information</button>
-    </div>
-    <button id="welcome-skip" class="link">Explore on my own</button>
-  </dialog>
   <dialog id="focus-dialog" class="focus-dialog" aria-labelledby="focus-heading">
     <div class="focus-top"><div class="hero-label">Cosmo study session</div><button id="focus-close" class="link" type="button">Close</button></div>
     <h2 id="focus-heading">Study now</h2>
@@ -328,6 +316,29 @@
     <p id="focus-status" class="muted" role="status" aria-live="polite"></p>
     <div id="focus-content"></div>
   </dialog>
+  <template id="focus-celebration-art">
+    <svg class="focus-celebration-art" viewBox="0 0 160 60" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#303c30" d="M56 49h47v3h3v6H53v-6h3z"/>
+      <path fill="#87977a" d="M58 52h43v3H58z"/>
+      <path fill="#303c30" d="M68 26h25v3h4v17h-4v4H68v-3h-4V30h4z"/>
+      <path class="celebration-shell" d="M69 29h23v3h2v13h-4v3H69v-3h-2V32h2z"/>
+      <path fill="#303c30" d="M65 7h29v3h4v15h-4v4H65v-3h-4V11h4z"/>
+      <path class="celebration-shell" d="M66 10h26v3h3v10h-4v3H66v-3h-2V13h2z"/>
+      <path fill="#39483a" d="M68 14h23v9H68z"/>
+      <path fill="#e8e8b9" d="M71 17h4v2h-4zm13 0h4v2h-4zm-9 4h3v1h4v-1h3v2h-3v1h-4v-1h-3z"/>
+      <path fill="#39483a" d="M72 33h16v10H72z"/>
+      <path fill="#a2b79a" d="M74 35h12v6H74z"/>
+      <g class="celebration-wave">
+        <path fill="#303c30" d="M64 31h4v6h-5v-3h-4v-4h-3V19h3v-3h5v3h2v5h-3v5h1z"/>
+        <path fill="#87977a" d="M61 31h2v3h3v2h-3v-2h-3v-4h-2v-9h3v7h2v3z"/>
+      </g>
+      <path fill="#303c30" d="M95 31h4v3h4v4h3v5h-5v-3h-4v-3h-3z"/>
+      <path fill="#87977a" d="M97 34h2v3h4v4h-2v-3h-4z"/>
+      <g class="celebration-sparks" fill="#e8b66d">
+        <path d="M44 11h2v4h4v2h-4v4h-2v-4h-4v-2h4zM112 7h2v3h3v2h-3v3h-2v-3h-3v-2h3zM121 28h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/>
+      </g>
+    </svg>
+  </template>
   <dialog id="demo-guide" class="experience-dialog" aria-labelledby="demo-guide-title">
     <div class="hero-label">Cosmo Hacks</div><h2 id="demo-guide-title">Demo guide</h2>
     <p class="muted">A short walkthrough using your workspace.</p>

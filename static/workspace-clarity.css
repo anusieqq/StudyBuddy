@@ -67,6 +67,76 @@ small, .muted, .hero-label, .nav-group {
 #home .focus-entry .link, .guide-heading .link { min-height: 40px; }
 .focus-recap { display: grid; gap: 6px; margin: 12px 0; }
 .focus-recap progress { width: 100%; accent-color: var(--screen-edge); }
+.course-options {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.course-options summary { cursor: pointer; font-weight: 600; }
+.course-options[open] label { margin-top: 12px; }
+.lesson-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.lesson-steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 13px;
+}
+.lesson-steps li span {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--case);
+}
+.lesson-steps .is-current, .lesson-steps .is-done {
+  background: var(--screen);
+  border-color: var(--screen-edge);
+}
+.course-result > button { margin: 8px 8px 0 0; min-height: 40px; }
+.world-next { font-weight: 700; color: var(--ink); }
+.focus-celebration-art {
+  display: block;
+  width: min(100%, 290px);
+  justify-self: center;
+  background: linear-gradient(180deg, var(--screen), var(--paper));
+  border-radius: 12px;
+}
+.celebration-shell { fill: var(--cosmo-paint, #819a87); }
+.celebration-wave {
+  transform-box: view-box;
+  transform-origin: 65px 33px;
+  animation: recap-wave .7s ease-in-out 2;
+}
+.celebration-sparks {
+  transform-box: view-box;
+  transform-origin: 80px 20px;
+  animation: recap-sparks 1.4s ease-out both;
+}
+@keyframes recap-wave {
+  0%, 100% { transform: rotate(0); }
+  35% { transform: rotate(-15deg); }
+  70% { transform: rotate(8deg); }
+}
+@keyframes recap-sparks {
+  0% { opacity: 0; transform: scale(.75); }
+  35% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celebration-wave, .celebration-sparks { animation: none; }
+}
+.animations-paused .celebration-wave, .animations-paused .celebration-sparks { animation: none; }
 @media (max-width: 760px) {
   .guide-actions { grid-template-columns: 1fr; }
   .guide-heading { flex-wrap: wrap; }

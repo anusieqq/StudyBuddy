@@ -104,13 +104,24 @@
   async function update(data, lesson) {
     const result = await api('courses/' + current.id + '/lessons/' + lesson.id,data);
     current = result.course; selected = lesson.id; render(result.result); loadList().catch(fail);
+    if (result.result) {
+      const recap = view.querySelector('.course-result');
+      recap?.focus({preventScroll:true});
+      recap?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    }
     refresh().catch(fail);
   }
-  async function cards(lesson) {
+  async function cards(lesson, practice = false) {
     try {
       const path = 'courses/' + current.id + (lesson ? '/lessons/' + lesson.id : '') + '/cards';
       const result = await api(path,{});
-      displayCards(await api('decks/' + result.deck_id));
+      const deck = await api('decks/' + result.deck_id);
+      if (practice) {
+        await refresh();
+        window.startFocusSession?.(deck.topic);
+        return;
+      }
+      displayCards(deck);
       await refresh(); $('#cards').scrollIntoView({behavior:'smooth',block:'start'});
       notify('Flashcards ready.','success');
     } catch (e) { fail(e); }
@@ -163,6 +174,14 @@
       tree.append(branch);
     });
     const article = el('article',undefined,'course-lesson'); article.tabIndex = -1;
+    const steps = el('ol',undefined,'lesson-steps');
+    const stage = result?.score >= .7 ? 2 : inTest ? 1 : lesson.score !== null && lesson.score >= .7 ? 2 : 0;
+    ['Read lesson','Take quiz','Review cards'].forEach((name,index) => {
+      const step = el('li',undefined,index < stage ? 'is-done' : index === stage ? 'is-current' : '');
+      if (index === stage) step.setAttribute('aria-current','step');
+      step.append(rawEl('span',String(index+1)),el('b',tr(name))); steps.append(step);
+    });
+    article.append(steps);
     if (!inTest) article.append(courseIllustration(current,'lesson-landscape'));
     if (!inTest) article.append(action('Back to skill tree','link skill-back',() => tree.scrollIntoView({behavior:'smooth',block:'start'})));
     article.append(el('div',inTest ? 'Lesson quiz' : 'Lesson','hero-label'),localizedEl('h3',lesson.title));
@@ -200,7 +219,7 @@
       article.append(el('p','Lesson text is hidden during the test.','course-help'));
     }
     if (result) {
-      const box = el('div',undefined,'course-result');
+      const box = el('div',undefined,'course-result'); box.tabIndex = -1;
       box.append(el('strong','Quiz result'),rawEl('p',Math.round(result.score * 100) + '%'));
       box.append(el('p',result.score >= .7 ? 'Lesson completed!' : 'Review the lesson and try again.'));
       result.solutions.forEach(s => {
@@ -212,6 +231,7 @@
       if (result.score >= .7) {
         const nextLesson = lessons.find(l => l.id !== lesson.id && (!l.read || (l.quiz.length && (l.score === null || l.score < .7))));
         if (nextLesson) box.append(action('Next unfinished lesson','primary',() => showLesson(nextLesson.id)));
+        box.append(action('Review this lesson',nextLesson ? 'link' : 'primary',() => cards(lesson,true)));
       }
     } else if (inTest && lesson.quiz.length) {
       const quiz = el('form',undefined,'course-quiz');
