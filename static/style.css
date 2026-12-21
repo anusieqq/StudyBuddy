@@ -1207,6 +1207,12 @@ button.link{min-height:34px}
 .cosmo-pet.is-satisfied:not(.is-proposing):not(.is-feedback-bad):not(.is-sleeping) .nv-smile{display:none}
 .cosmo-pet.is-satisfied:not(.is-proposing):not(.is-feedback-bad):not(.is-sleeping) .nv-happy-eyes,
 .cosmo-pet.is-satisfied:not(.is-proposing):not(.is-feedback-bad):not(.is-sleeping) .nv-happy-mouth{display:block}
+.nv-gentle-mouth{display:none}
+.cosmo-pet:is([data-hunger-level="1"],[data-hunger-level="2"]):not(.is-happy):not(.is-proposing):not(.is-feedback-bad):not(.is-feedback-good) .nv-smile{display:none}
+.cosmo-pet:is([data-hunger-level="1"],[data-hunger-level="2"]):not(.is-happy):not(.is-proposing):not(.is-feedback-bad):not(.is-feedback-good) .nv-gentle-mouth{display:block}
+.cosmo-pet[data-hunger-level="2"]:not(.is-proposing):not(.is-happy) .nv-head{animation:hunger-cheer-nod 2.8s ease-in-out infinite}
+@keyframes hunger-cheer-nod{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(-4deg)}75%{transform:rotate(3deg)}85%{transform:rotate(0)}}
+.animations-paused .cosmo-pet[data-hunger-level="2"] .nv-head{animation-play-state:paused!important}
 .cosmo-hunger-hearts{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .cosmo-hunger-hearts i{position:absolute;left:55%;top:20%;color:#df7894;font-size:clamp(16px,2.4vw,27px);font-style:normal;opacity:0;animation:study-heart-float 2.4s ease-out both;animation-delay:calc(var(--heart-i) * .22s)}
 @keyframes study-heart-float{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(calc(20px + var(--heart-i) * 13px),-65px) scale(1.15)}}
